@@ -1,0 +1,3941 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CİS İmtahan Sistemi</title>
+    <style>
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #EFF6FF 0%, #E0E7FF 100%);
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.container {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding-top: 2rem;
+}
+
+.card {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    padding: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Başlanğıc Ekranı */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: #312E81;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    color: #6B7280;
+}
+
+.rules-box {
+    background: #EEF2FF;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.rules-box h2 {
+    color: #312E81;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.rules-box ul {
+    list-style: none;
+}
+
+.rules-box li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    color: #374151;
+}
+
+.checkmark {
+    color: #4F46E5;
+    margin-right: 0.5rem;
+}
+
+.range-selector {
+    margin-bottom: 1.5rem;
+}
+
+.range-selector label {
+    display: block;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.range-inputs {
+    display: flex;
+    gap: 1rem;
+}
+
+.range-inputs input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: 1px solid #D1D5DB;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+.range-inputs input:focus {
+    outline: none;
+    border-color: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Düymələr */
+.btn {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 1rem;
+}
+
+.btn-primary {
+    background: #4F46E5;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #4338CA;
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    background: #F3F4F6;
+    color: #374151;
+}
+
+.btn-secondary:hover {
+    background: #E5E7EB;
+}
+
+.btn-success {
+    background: #10B981;
+    color: white;
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* İmtahan Ekranı */
+.exam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.question-counter {
+    font-weight: 600;
+    color: #374151;
+}
+
+.timer {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+.timer.warning {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.icon {
+    font-size: 1.2rem;
+}
+
+/* Sual Siyahısı */
+.question-list {
+    margin-bottom: 1rem;
+}
+
+.question-list.hidden {
+    display: none;
+}
+
+.question-list h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+}
+
+.question-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0.5rem;
+}
+
+.question-btn {
+    padding: 0.75rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #F3F4F6;
+    color: #374151;
+}
+
+.question-btn:hover {
+    background: #E5E7EB;
+}
+
+.question-btn.active {
+    background: #4F46E5;
+    color: white;
+}
+
+.question-btn.answered {
+    background: #D1FAE5;
+    color: #065F46;
+}
+
+/* Sual Kartı */
+.question-text {
+    font-size: 1.25rem;
+    color: #1F2937;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.options-container {
+    margin-bottom: 2rem;
+}
+
+.option {
+    width: 100%;
+    text-align: left;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 0.5rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: flex-start;
+}
+
+.option:hover {
+    border-color: #C7D2FE;
+    background: #F9FAFB;
+}
+
+.option.selected {
+    border-color: #4F46E5;
+    background: #EEF2FF;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+}
+
+.option-letter {
+    font-weight: 600;
+    color: #4F46E5;
+    margin-right: 0.75rem;
+}
+
+.option-text {
+    color: #374151;
+    flex: 1;
+}
+
+/* Naviqasiya */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #E5E7EB;
+}
+
+/* Progress Bar */
+.progress-card {
+    padding: 1rem;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin-bottom: 0.5rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 0.5rem;
+    background: #E5E7EB;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #4F46E5;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    font-size: 0.875rem;
+    color: #6B7280;
+    margin-top: 0.5rem;
+}
+
+/* Nəticə Ekranı */
+.result-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.result-header h1 {
+    font-size: 2.5rem;
+    color: #312E81;
+    margin-bottom: 2rem;
+}
+
+.result-circle {
+    display: inline-block;
+    background: #EEF2FF;
+    border-radius: 9999px;
+    padding: 3rem;
+}
+
+.result-percentage {
+    font-size: 4rem;
+    font-weight: 700;
+    color: #4F46E5;
+    margin-bottom: 0.5rem;
+}
+
+.result-text {
+    color: #6B7280;
+}
+
+/* Səhv Cavablar */
+.wrong-answers {
+    margin-top: 2rem;
+}
+
+.wrong-answers h2 {
+    font-size: 1.5rem;
+    color: #DC2626;
+    margin-bottom: 1rem;
+}
+
+.wrong-answer-item {
+    background: #FEF2F2;
+    border-left: 4px solid #DC2626;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.wrong-question {
+    font-weight: 600;
+    color: #1F2937;
+    margin-bottom: 0.75rem;
+}
+
+.answer-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+}
+
+.answer-icon {
+    margin-right: 0.5rem;
+    margin-top: 0.2rem;
+}
+
+.answer-label {
+    font-weight: 600;
+    margin-right: 0.5rem;
+}
+
+.user-answer .answer-label {
+    color: #DC2626;
+}
+
+.correct-answer .answer-label {
+    color: #10B981;
+}
+
+.answer-text {
+    color: #374151;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding-top: 1rem;
+    }
+    
+    .card {
+        padding: 1rem;
+    }
+    
+    .header h1 {
+        font-size: 1.75rem;
+    }
+    
+    .question-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .navigation {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .navigation .btn {
+        width: 100%;
+    }
+}
+.show-answer-btn {
+    margin-top: 1rem;
+    padding: 0.5rem 1rem;
+    background: #FEF3C7;
+    color: #92400E;
+    border: 2px solid #F59E0B;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.show-answer-btn:hover {
+    background: #FDE68A;
+}
+
+.correct-answer-display {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: #D1FAE5;
+    border-left: 4px solid #10B981;
+    border-radius: 0.5rem;
+    color: #065F46;
+    font-weight: 600;
+}
+
+.hidden {
+    display: none !important;
+}
+    </style>
+</head>
+<body>
+    <!-- Başlanğıc Ekranı -->
+    <div id="startScreen" class="screen active">
+        <div class="container">
+            <div class="card">
+                <div class="header">
+                    <h1>CİS İmtahan Sistemi</h1>
+                    <p>Rəqəmsal Kartoqrafiya və Coğrafi İnformasiya Sistemləri</p>
+                </div>
+                
+                <div class="rules-box">
+                    <h2>İmtahan Qaydaları:</h2>
+                    <ul>
+                        <li><span class="checkmark">✓</span> 30 sual, hər sualda 5 variant</li>
+                        <li><span class="checkmark">✓</span> 30 dəqiqə vaxt</li>
+                        <li><span class="checkmark">✓</span> Suallar təsadüfi seçilir və variant yeri dəyişir</li>
+                        <li><span class="checkmark">✓</span> Nəticələr 100% üzərindən hesablanır</li>
+                    </ul>
+                </div>
+
+                <div class="range-selector">
+                    <label>Sual Aralığı (1-244):</label>
+                    <div class="range-inputs">
+                        <input type="number" id="rangeStart" min="1" max="244" value="1" placeholder="Başlanğıc">
+                        <input type="number" id="rangeEnd" min="1" max="244" value="244" placeholder="Son">
+                    </div>
+                <div class="range-selector">
+                    <label>Sual sayı:</label>
+                         <input type="number" id="questionCount" min="5" max="100" value="30" placeholder="Sual sayı" style="width: 100%; padding: 0.75rem 1rem; border: 1px solid #D1D5DB; border-radius: 0.5rem; font-size: 1rem;">
+                </div>
+                </div>
+
+                <button onclick="startExam()" class="btn btn-primary btn-large">İmtahana Başla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- İmtahan Ekranı -->
+    <div id="examScreen" class="screen">
+        <div class="container">
+            <!-- Header -->
+            <div class="exam-header">
+                <div class="header-left">
+                    <button onclick="toggleQuestionList()" class="btn btn-secondary">
+                        <span class="icon">☰</span> Suallar
+                    </button>
+                    <div class="question-counter">
+                        <span id="currentQuestionNum">1</span> / <span id="totalQuestions">30</span>
+                    </div>
+                </div>
+                <div class="timer" id="timer">
+                    <span class="icon">🕐</span>
+                    <span id="timeDisplay">30:00</span>
+                </div>
+            </div>
+
+            <!-- Sual Siyahısı -->
+            <div id="questionList" class="question-list hidden">
+                <div class="card">
+                    <h3>Suallar</h3>
+                    <div id="questionGrid" class="question-grid"></div>
+                </div>
+            </div>
+
+            <!-- Sual Kartı -->
+            <div class="card">
+                <h2 id="questionText" class="question-text"></h2>
+                <div id="optionsContainer" class="options-container"></div>
+
+                <!-- Naviqasiya -->
+                <div class="navigation">
+                    <button onclick="previousQuestion()" id="prevBtn" class="btn btn-secondary">
+                        ← Əvvəlki
+                    </button>
+                    <button onclick="nextQuestion()" id="nextBtn" class="btn btn-primary">
+                        Növbəti →
+                    </button>
+                    <button onclick="finishExam()" id="finishBtn" class="btn btn-success hidden">
+                        İmtahanı Bitir
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="card progress-card">
+                <div class="progress-header">
+                    <span>Tamamlanma</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <div class="progress-text">
+                    <span id="answeredCount">0</span> / <span id="totalQuestionsBottom">30</span> suala cavab verilib
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nəticə Ekranı -->
+    <div id="resultScreen" class="screen">
+        <div class="container">
+            <div class="card">
+                <div class="result-header">
+                    <h1>İmtahan Nəticəsi</h1>
+                    <div class="result-circle">
+                        <div id="resultPercentage" class="result-percentage">0%</div>
+                        <div id="resultText" class="result-text">0 / 30 düzgün cavab</div>
+                    </div>
+                </div>
+
+                <!-- Səhv Cavablar -->
+                <div id="wrongAnswersContainer"></div>
+
+                <button onclick="resetExam()" class="btn btn-primary btn-large">Yeni İmtahan</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- TEST ÜÇÜN -->
+    <script>
+        console.log("Səhifə yükləndi");
+        console.log("allQuestions var:", typeof allQuestions !== 'undefined');
+        console.log("Sualların sayı:", allQuestions ? allQuestions.length : 0);
+        
+        // Düyməni test et
+        setTimeout(() => {
+            const btn = document.querySelector('button[onclick="startExam()"]');
+            console.log("Düymə tapıldı:", btn !== null);
+        }, 1000);
+    </script>
+
+    <script>
+        const allQuestions = [
+    {
+      id: 1,
+      text: "CİS obyektləri təmsil etməyin bir neçə üsulunu fərqləndirir: nizamsız nöqtələr şəbəkəsi kimi; müntəzəm nöqtələr şəbəkəsi kimi; izolatlar kimi. Müntəzəm nöqtələr şəbəkəsi necə təmsil olunur?",
+      options: [
+        "yalnız nöqtə obyektləri və ya yalnız xətt obyektləri bir əhatə dairəsinə yerləşdirilə bilər",
+        "bütün həndəsi tipli obyektlər bir tematik təbəqənin bir vərəqində yerləşdirilə bilməz",
+        "sahənin müəyyən nöqtəsində müəyyən dəyərə malik atributlar kimi özbaşına paylanmış nöqtə obyektləri kimi",
+        "yalnız bir həndəsi tipli obyektlər bir təbəqədə yerləşdirilə bilər",
+        "kosmosda kifayət qədər sıxlığa malik vahid paylanmış nöqtələr kimi"
+      ],
+      correct: 4
+    },
+    {
+      id: 2,
+      text: "CİS obyektləri təmsil etməyin bir neçə üsulunu fərqləndirir: nizamsız nöqtələr şəbəkəsi kimi; müntəzəm nöqtələr şəbəkəsi kimi; izolatlar kimi. Nöqtələrin nizamsız şəbəkəsi necə təmsil olunur?",
+      options: [
+        "kifayət qədər sıxlığa malik məkanda bərabər paylanmış nöqtələr",
+        "yalnız nöqtə obyektləri və ya yalnız xətt obyektləri bir əhatə dairəsinə yerləşdirilə bilər",
+        "yalnız bir həndəsi tipli obyektlər bir təbəqədə yerləşdirilə bilər",
+        "bütün həndəsi tipli obyektlər bir tematik təbəqənin bir vərəqində yerləşdirilə bilməz",
+        "sahənin verilmiş nöqtəsində müəyyən dəyərə malik atributlar kimi özbaşına yerləşdirilmiş nöqtə obyektləri"
+      ],
+      correct: 4
+    },
+    {
+      id: 3,
+      text: "\"Bərabər məsafəli proyeksiya\" termini nə deməkdir?",
+      options: [
+        "seysmik xəritəçəkmə üçün proqnozlardan istifadə edilir",
+        "ərazilərin tədqiqatlarının nəticələrinə əsasən və ərazi təsvirinin təfərrüatları ilə fərqlənir",
+        "seçilmiş obyektin müəyyən xüsusiyyətinin qiyməti",
+        "belə proqnozlar sabit xəritə miqyasını saxlayır",
+        "düzgün xətlərin qorunması vacib olduqda"
+      ],
+      correct: 3
+    },
+    {
+      id: 4,
+      text: "\"Konformal (bərabərbucaqlı) xəritə proyeksiyası\" termini nə deməkdir?",
+      options: [
+        "ərazilərin tədqiqatlarının nəticələrinə əsasən və ərazi təsvirinin təfərrüatları ilə fərqlənir",
+        "düzgün xətlərin qorunması vacib olduqda",
+        "seysmik xəritəçəkmə üçün proqnozlardan istifadə edilir",
+        "meridianlar həmişə paralellərə düz bucaqlıdır",
+        "seçilmiş obyektin müəyyən xüsusiyyətinin qiyməti"
+      ],
+      correct: 3
+    },
+    {
+      id: 5,
+      text: "\"Bərabər sahə proyeksiyası\" termini nə deməkdir?",
+      options: [
+        "seçilmiş obyektin müəyyən xüsusiyyətinin qiyməti",
+        "ərazilərin tədqiqatlarının nəticələrinə əsasən və ərazi təsvirinin təfərrüatları ilə fərqlənir",
+        "seysmik xəritəçəkmə üçün proqnozlardan istifadə edilir",
+        "düzgün bucaqların qorunması vacib olduqda",
+        "xəritədəki obyektlərin sahələri Yerdəki obyektlərin sahələri ilə eyni mütənasib əlaqələrə malik olduqda"
+      ],
+      correct: 4
+    },
+    {
+      id: 6,
+      text: "\"Uzunluq xətləri\" (meridianlar) necə müəyyən edilir?",
+      options: [
+        "bir-birinə düz bucaq altında müəyyən edilir",
+        "ekvatora paralel və Yer kürəsini şimaldan cənuba 120 bərabər hissəyə bölünür",
+        "ekvatora paralel və Yer kürəsini şimaldan cənuba 180 bərabər hissəyə bölünür",
+        "ekvatoru düz bucaq altında keçin və sonra qütblərdə birləşir",
+        "ekvatora paralel və Yer kürəsini şimaldan cənuba 240 bərabər hissəyə bölünür"
+      ],
+      correct: 3
+    },
+    {
+      id: 7,
+      text: "\"Enlik xətləri\" (paralellər) necə müəyyən edilir?",
+      options: [
+        "ekvatoru düz bucaq altında kəsin və sonra qütblərdə birləşir",
+        "bir-birinə düz bucaq altında müəyyən edilir",
+        "ekvatora paralel və yer kürəsini şimaldan cənuba 120 bərabər hissəyə bölünür",
+        "ekvatora paralel və yer kürəsini şimaldan cənuba 240 bərabər hissəyə bölünür",
+        "ekvatora paralel və yer kürəsini şimaldan cənuba 180 bərabər hissəyə bölünür"
+      ],
+      correct: 4
+    },
+    {
+      id: 8,
+      text: "Coğrafi koordinat sistemləri enlik və uzunluğa əsaslanır. Bu gün ən məşhur koordinat sisteminin adı nədir?",
+      options: [
+        "ABC 12",
+        "SYVZ",
+        "WGS 84",
+        "A*B*D",
+        "XYZ"
+      ],
+      correct: 2
+    },
+    {
+      id: 9,
+      text: "Xəritədəki obyektlərin sahələri Yerdəki obyektlərin sahələri ilə eyni mütənasib əlaqələrə malik olduqda, bu o deməkdir ki, bir...",
+      options: [
+        "bərabər sahə proyeksiyası",
+        "aralıq proyeksiya",
+        "miqyas proyeksiyası",
+        "konformal proyeksiya",
+        "düzbucaqlı proyeksiya"
+      ],
+      correct: 0
+    },
+    {
+      id: 10,
+      text: "Hansı xəritələr sabit xəritə miqyasını saxlayır?",
+      options: [
+        "proporsional",
+        "bərabər məsafədə",
+        "düzbucaqlı",
+        "uyğun",
+        "iri ölçülü"
+      ],
+      correct: 1
+    },
+    {
+      id: 11,
+      text: "Konformal (bərabərbucaqlı) xəritə proyeksiyaları hansı bucaq altında yaradılır?",
+      options: [
+        "125 dərəcə",
+        "90 dərəcə",
+        "120 dərəcə",
+        "240 dərəcə",
+        "180 dərəcə"
+      ],
+      correct: 1
+    },
+    {
+      id: 12,
+      text: "Xəritə proyeksiyalarının ailələri var. Onlardan biri...",
+      options: [
+        "kub",
+        "planar",
+        "vektor",
+        "rastr",
+        "kağız"
+      ],
+      correct: 1
+    },
+    {
+      id: 13,
+      text: "Xəritə proyeksiyalarının ailələri var. Onlardan biri...",
+      options: [
+        "kağız",
+        "rastr",
+        "vektor",
+        "kanonik",
+        "kub"
+      ],
+      correct: 3
+    },
+    {
+      id: 14,
+      text: "Xəritə proyeksiyalarının ailələri var. Onlardan biri…",
+      options: [
+        "kub",
+        "rastr",
+        "vektor",
+        "silindrik",
+        "kağız"
+      ],
+      correct: 3
+    },
+    {
+      id: 15,
+      text: "Kartoqrafiyanın əsas və əməliyyat növünü təmsil edən kartoqrafiyaya… adlanır",
+      options: [
+        "səmərəliliyə görə",
+        "obyekt üzrə",
+        "üsulla",
+        "məqsəd və praktiki oriyentasiya ilə",
+        "miqyas üzrə"
+      ],
+      correct: 0
+    },
+    {
+      id: 16,
+      text: "Əl, avtomatlaşdırılmış (interaktiv) və avtomatik kartoqrafiyanı təmsil edən kartoqrafiyaya… adlanır",
+      options: [
+        "avtomatlaşdırma dərəcəsinə görə",
+        "obyekt üzrə",
+        "üsulla",
+        "məqsəd və praktiki oriyentasiya ilə",
+        "miqyas üzrə"
+      ],
+      correct: 0
+    },
+    {
+      id: 17,
+      text: "Analitik, sintetik və mürəkkəb formaları təmsil edən kartoqrafiya… adlanır",
+      options: [
+        "obyekt üzrə",
+        "məqsəd və praktiki oriyentasiya ilə",
+        "miqyas üzrə",
+        "kompilyasiya prinsipi ilə",
+        "üsulla"
+      ],
+      correct: 3
+    },
+    {
+      id: 18,
+      text: "Böyük, orta və kiçik miqyaslı kartoqrafiyanı təmsil edən kartoqrafiya... adlanır",
+      options: [
+        "miqyas üzrə",
+        "məqsəd və praktiki oriyentasiya ilə",
+        "üsulla",
+        "kompilyasiya prinsipi ilə",
+        "obyekt üzrə"
+      ],
+      correct: 0
+    },
+    {
+      id: 19,
+      text: "Təhsil, elmi, turizm, naviqasiya (dəniz, aviasiya) məqsədlərini əks etdirən kartoqrafiyaya… adlanır",
+      options: [
+        "üsul üzrə",
+        "məqsəd və praktiki oriyentasiya ilə",
+        "miqyas üzrə",
+        "kompilyasiya prinsipi ilə",
+        "obyekt üzrə"
+      ],
+      correct: 1
+    },
+    {
+      id: 20,
+      text: "Yerüstü, aerokosmik və sualtı kartoqrafiyanı təmsil edən kartoqrafiyaya… adlanır",
+      options: [
+        "obyekt üzrə",
+        "üsul üzrə",
+        "məqsəd və praktiki oriyentasiya ilə",
+        "kompilyasiya prinsipi ilə",
+        "miqyas üzrə"
+      ],
+      correct: 1
+    },
+    {
+      id: 21,
+      text: "Astronomik, planetar və yer xəritələrini, quru və okean xəritələrini təmsil edən kartoqrafiya növü adlanır ...",
+      options: [
+        "məqsəd və praktiki oriyentasiya ilə",
+        "obyekt üzrə",
+        "miqyas üzrə",
+        "üsul üzrə",
+        "kompilyasiya prinsipi ilə"
+      ],
+      correct: 1
+    },
+    {
+      id: 22,
+      text: "\"Kartometriya\" anlayışına nə daxildir?",
+      options: [
+        "kartoqrafiya üsulları, xəritələrin yaradılması və istifadəsi metodologiyasını, kartoqrafiyanı öyrənir",
+        "xəritələrdən uzunluqların, hündürlüklərin, koordinatların, sahələrin, həcmlərin, bucaqların və s. ölçülməsi və hesablanmasının öyrənilməsi",
+        "orijinal xəritələrin ofis istehsalı üçün üsullar və proseslər",
+        "miqyas, koordinat torları, kartoqrafik proyeksiyalar",
+        "xəritə məzmununu qrafik şəkildə göstərmək üçün metodlar hazırlayır"
+      ],
+      correct: 1
+    },
+    {
+      id: 23,
+      text: "\"Kartoqrafiya toponimiyası\" anlayışına nələr daxildir?",
+      options: [
+        "xəritə məzmununu qrafik şəkildə göstərmək üçün üsullar hazırlayır",
+        "kartoqrafiya metodları, xəritələrin yaradılması və istifadəsi metodologiyasını, kartoqrafiyanı öyrənir",
+        "miqyas, koordinat torları, kartoqrafik proyeksiyalar",
+        "coğrafi adların seçilməsi və onların xəritələrdə düzgün təsviri, adların və terminlərin semantik mənasının müəyyən edilməsi",
+        "orijinal xəritələrin ofis istehsalı üçün üsullar və proseslər"
+      ],
+      correct: 3
+    },
+    {
+      id: 24,
+      text: "\"Xəritə dizaynı\" anlayışına nə daxildir?",
+      options: [
+        "miqyas, koordinat torları, kartoqrafik proyeksiyalar",
+        "xəritə məzmununun qrafik şəkildə nümayiş etdirilməsi üsullarını işləyib hazırlamaq",
+        "orijinal xəritələrin ofis istehsalı üçün üsullar və proseslər",
+        "kompüter qrafikası da daxil olmaqla xəritənin məzmununu, onların xətt və rəng dizaynını qrafik şəkildə göstərmək üsullarını işləyib hazırlayır",
+        "kartoqrafiya üsulları, xəritələrin yaradılması və istifadəsi metodologiyasını, kartoqrafiyanı öyrənir"
+      ],
+      correct: 3
+    },
+    {
+      id: 25,
+      text: "\"Xəritənin tərtibatı və tərtibi\" anlayışına nələr daxildir?",
+      options: [
+        "kartoqrafik simvolların qurulması nəzəriyyə və üsullarını, tematik xəritələrdə hadisələrin təsviri üsullarını öyrənir və inkişaf etdirir",
+        "orijinal xəritələrin ofis istehsalı üçün üsullar və proseslər",
+        "xəritə məzmununun qrafik şəkildə nümayiş etdirilməsi üsullarını işləyib hazırlayır",
+        "miqyas, koordinat torları, kartoqrafik proyeksiyalar",
+        "kartoqrafiya üsulları, xəritələrin yaradılması və istifadəsi metodologiyasını, kartoqrafiyanı öyrənir"
+      ],
+      correct: 0
+    },
+    {
+      id: 26,
+      text: "\"Təmsiletmənin kartoqrafik üsulları\" anlayışı nələri əhatə edir?",
+      options: [
+        "xəritə məzmununun qrafik şəkildə nümayiş etdirilməsi üsullarını işləyib hazırlayır",
+        "kartoqrafiya üsulları, xəritələrin yaradılması və istifadəsi metodologiyasını, kartoqrafiyanı öyrənir",
+        "miqyas, koordinat torları, kartoqrafik proyeksiyalar",
+        "kartoqrafik simvolların qurulması nəzəriyyə və üsullarını, tematik xəritələrdə hadisələrin təsviri üsullarını öyrənir və inkişaf etdirir",
+        "orijinal xəritələrin ofis istehsalı üçün üsullar və proseslər"
+      ],
+      correct: 3
+    },
+    {
+      id: 27,
+      text: "\"Riyazi kartoqrafiya\" anlayışı nələri əhatə edir?",
+      options: [
+        "xəritə məzmununu qrafik şəkildə təmsil etmək üçün üsullar hazırlayır",
+        "kartoqrafiyanın predmeti və metodu anlayışını ehtiva edir, xəritələrin yaradılması və istifadəsi metodologiyasını və kartoqrafiyanı öyrənir",
+        "kartoqrafik simvolların qurulması nəzəriyyəsini və üsullarını öyrənir və inkişaf etdirir",
+        "xəritələrin riyazi əsasları: miqyas, koordinat torları, kartoqrafik proyeksiyalar",
+        "orijinal xəritələrin ofis istehsalı üçün üsullar və proseslər"
+      ],
+      correct: 3
+    },
+    {
+      id: 28,
+      text: "\"Kartoqrafiyanın ümumi nəzəriyyəsi\" anlayışı nəyi əhatə edir?",
+      options: [
+        "Orijinal xəritələrin ofis istehsalı üsulları və prosesləri və işin bütün mərhələlərində xəritə istehsalının elmi və texniki idarə edilməsi məsələləri",
+        "Xəritə məzmununu qrafik şəkildə təmsil etmək üçün üsullar hazırlayır",
+        "Xəritələrin riyazi əsasları",
+        "Kartoqrafik simvolların qurulması nəzəriyyəsini və üsullarını öyrənir və inkişaf etdirir",
+        "Kartoqrafiyanın predmeti və metodu anlayışını ehtiva edir, xəritələrin yaradılması və istifadəsi metodologiyasını və kartoqrafiyanı öyrənir"
+      ],
+      correct: 4
+    },
+    {
+      id: 29,
+      text: "Kartoqrafik təsvirlər nədən ibarətdir?",
+      options: [
+        "adi xəritələr",
+        "maddələr, habelə onların tərkibi və quruluşu, tərkibindən və quruluşundan asılı olaraq xassələri",
+        "xüsusi xəritələr",
+        "məkan obrazlı və simvolik modellər, hadisələrin hərəkəti, onların məkan dəyişiklikləri, qarşılıqlı əlaqələri və zamanla inkişafı, toplanmış biliklərin nümayişi və yeni biliklərin mənimsənilməsi",
+        "maddə, onun quruluşu, hərəkəti və çevrilmə qaydaları haqqında elm"
+      ],
+      correct: 3
+    },
+    {
+      id: 30,
+      text: "Müasir kartoqrafiya nəyi öyrənir?",
+      options: [
+        "eksklüziv coğrafiyanı",
+        "Yer planetini",
+        "ulduz xəritələrini",
+        "müstəsna olaraq geologiyanı",
+        "reallığı, təbiətin və cəmiyyətin obyekt və hadisələrini"
+      ],
+      correct: 4
+    },
+    {
+      id: 31,
+      text: "İnformasiya texnologiyalarının yaranmasına qədər kartoqrafiya nə adlanırdı?",
+      options: [
+        "xəritə çəkmə",
+        "atlas rəsm",
+        "yeni kəşflər haqqında elm",
+        "rəssamın işi",
+        "coğrafi xəritələr elmi"
+      ],
+      correct: 4
+    },
+    {
+      id: 32,
+      text: "GIS sistemi beş əsas komponentdən ibarətdir. Onlardan biri...",
+      options: [
+        "xəritə",
+        "metodlar",
+        "görünmə zonalarının hesablanması",
+        "nəqliyyat marşrutları",
+        "proseslərin modelləşdirilməsi"
+      ],
+      correct: 1
+    },
+    {
+      id: 33,
+      text: "İnteraktiv rejimdə nə baş verir?",
+      options: [
+        "modelləşmə prosesi gedir",
+        "iş nəticələri bütün tapşırıq paketi tamamlandıqdan sonra verilir",
+        "nəzarət hərəkəti obyektin işləməsi zamanı ona avtomatik olaraq tətbiq edilir",
+        "istifadəçi ilə sistem arasında davamlı mesaj mübadiləsi",
+        "görünmə zonalarının hesablanır"
+      ],
+      correct: 3
+    },
+    {
+      id: 34,
+      text: "Nəzarət olunan obyektin fəaliyyətinin daha sonra təşkil ediləcəyi planların formalaşmasını təmin edən idarəetmə funksiyasının adı nədir?",
+      options: [
+        "metod",
+        "monitorinq və təhlil",
+        "mühasibat uçotu",
+        "işin planlaşdırılması",
+        "emal"
+      ],
+      correct: 3
+    },
+    {
+      id: 35,
+      text: "İdarə olunan obyektin planlı və faktiki fəaliyyət göstəricilərinin müqayisəsini və sistemdə nəzarət orqanları vasitəsilə zəruri nəzarət tədbirlərinin yaradılmasını və həyata keçirilməsini təmin edən funksiya necə adlanır?",
+      options: [
+        "icra",
+        "nəzarət",
+        "tənzimləmə",
+        "qeydiyyat",
+        "məlumatların emalı"
+      ],
+      correct: 2
+    },
+    {
+      id: 36,
+      text: "GIS sistemi beş əsas komponentdən ibarətdir. Onlardan biri...",
+      options: [
+        "xəritə",
+        "nəqliyyat marşrutları",
+        "görmə zonasının hesablanması",
+        "ifaçılar",
+        "prosesin modelləşdirilməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 37,
+      text: "GIS sistemi beş əsas komponentdən ibarətdir. Onlardan biri...",
+      options: [
+        "nəqliyyat marşrutları",
+        "xəritə",
+        "prosesin modelləşdirilməsi",
+        "data",
+        "görmə zonasının hesablanması"
+      ],
+      correct: 3
+    },
+    {
+      id: 38,
+      text: "GIS sistemi beş əsas komponentdən ibarətdir. Onlardan biri...",
+      options: [
+        "görünmə zonalarının hesablanması",
+        "sürmə marşrutları",
+        "xəritə",
+        "proseslərin modelləşdirilməsi",
+        "proqram təminatı"
+      ],
+      correct: 4
+    },
+    {
+      id: 39,
+      text: "GIS sistemi beş əsas komponentdən ibarətdir. Onlardan biri...",
+      options: [
+        "xəritə",
+        "sürmə marşrutları",
+        "görünmə zonalarının hesablanması",
+        "aparat",
+        "proseslərin modelləşdirilməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 40,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakı maddələrdən hansı mövzu sahəsinə görə CİS-ə aiddir?",
+      options: [
+        "regional GIS, subregional",
+        "ekoloji GIS",
+        "korporativ GIS",
+        "məlumatların daxil edilməsi və emalı üçün GIS",
+        "bələdiyyə GIS"
+      ],
+      correct: 1
+    },
+    {
+      id: 41,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakılardan hansı mövzu sahəsinə əsaslanan GIS-dir?",
+      options: [
+        "bələdiyyə GIS",
+        "regional GIS, subregional",
+        "geoloji",
+        "korporativ GIS",
+        "məlumatların daxil edilməsi və emalı üçün GIS"
+      ],
+      correct: 2
+    },
+    {
+      id: 42,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakılardan hansı funksionallığa əsaslanan GIS-dir?",
+      options: [
+        "regional GIS, subregional",
+        "bələdiyyə GIS",
+        "məlumatların daxil edilməsi və emalı üçün GIS",
+        "korporativ GIS",
+        "geoloji"
+      ],
+      correct: 2
+    },
+    {
+      id: 43,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakılardan hansı funksionallığa əsaslanan GIS-dir?",
+      options: [
+        "ekoloji GIS",
+        "kartoqrafiya",
+        "korporativ GIS",
+        "regional GIS, subregional",
+        "məlumata baxmaq üçün GIS"
+      ],
+      correct: 4
+    },
+    {
+      id: 44,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakılardan hansı idarəetmə səviyyəsinə əsaslanan GIS-dir?",
+      options: [
+        "ekoloji GIS",
+        "regional GIS, subregional",
+        "məlumatların CİS-ə baxılması",
+        "kartoqrafiya",
+        "korporativ GIS"
+      ],
+      correct: 4
+    },
+    {
+      id: 45,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakılardan hansı idarəetmə səviyyəsinə əsaslanan GIS-dir?",
+      options: [
+        "məlumatların CİS-ə baxılması",
+        "bələdiyyə GIS",
+        "kartoqrafiya",
+        "regional GIS, subregional",
+        "ekoloji GIS"
+      ],
+      correct: 1
+    },
+    {
+      id: 46,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakılardan hansı ərazi əhatəsinə əsaslanan GIS-dir?",
+      options: [
+        "regional GIS, subregional",
+        "bələdiyyə GIS",
+        "məlumatların CİS-ə baxılması",
+        "kartoqrafiya",
+        "ekoloji GIS"
+      ],
+      correct: 0
+    },
+    {
+      id: 47,
+      text: "Coğrafi informasiya sistemləri bir neçə sinifə təsnif edilir. Aşağıdakılardan hansı ərazi əhatəsinə əsaslanan CİS hesab olunur?",
+      options: [
+        "regional GIS, bələdiyyə CİS",
+        "kartoqrafiya",
+        "ekoloji GIS",
+        "global GIS, milli GIS",
+        "məlumatların CİS-ə baxılması"
+      ],
+      correct: 3
+    },
+    {
+      id: 48,
+      text: "İcra olunan funksiyaların həcminə görə İS iki növə bölünür. Bunlar...",
+      options: [
+        "sistem və proqram təminatı",
+        "sadə və texnoloji",
+        "birinci nəsil, ikinci nəsil",
+        "tam və natamam İS",
+        "ilkin və ikinci dərəcəli"
+      ],
+      correct: 3
+    },
+    {
+      id: 49,
+      text: "Avtomatlaşdırma səviyyəsindən asılı olaraq İS-in hansı növləri var?",
+      options: [
+        "ilkin və ikinci dərəcəli",
+        "sistem, texniki proqram təminatı",
+        "birinci, ikinci, üçüncü növ",
+        "əllə, avtomatlaşdırılmış, avtomatik",
+        "sadə və texnoloji"
+      ],
+      correct: 3
+    },
+    {
+      id: 50,
+      text: "Məlumat emalı sisteminin linqvistik dəstəyi...",
+      options: [
+        "verilənlərin emalı sisteminin yaradılması və istismarı üçün proqram vasitələri toplusu",
+        "informasiyanın yerləşdirilməsi üçün metod və vasitələrin toplusu",
+        "sistemin yaradılmasını və fəaliyyətini tənzimləyən hüquq normalarının məcmusu",
+        "sistemin işləməsi üçün istifadə olunan texniki vasitələrin məcmusu",
+        "sistemin inkişafının bütün mərhələlərində istifadə olunan linqvistik vasitələrin toplusu"
+      ],
+      correct: 4
+    },
+    {
+      id: 51,
+      text: "Məlumat emalı sisteminin hüquqi dəstəyi...",
+      options: [
+        "informasiyanın yerləşdirilməsi üçün metod və vasitələrin toplusu",
+        "verilənlərin emalı sisteminin yaradılması və istismarı üçün proqram vasitələri toplusu",
+        "sistemin işləməsi üçün istifadə olunan texniki vasitələrin məcmusu",
+        "sistemin yaradılmasını və fəaliyyətini tənzimləyən hüquq normalarının məcmusu",
+        "sistemin inkişafının bütün mərhələlərində istifadə olunan alətlər toplusu"
+      ],
+      correct: 3
+    },
+    {
+      id: 52,
+      text: "Məlumatların emalı sisteminin texniki dəstəyi...",
+      options: [
+        "sistemin inkişafının bütün mərhələlərində istifadə olunan alətlər toplusudur",
+        "informasiyanın yerləşdirilməsi üçün metod və vasitələrin toplusudur",
+        "verilənlərin emalı sisteminin yaradılması və istismarı üçün proqram vasitələri toplusudur",
+        "sistemin yaradılmasını və fəaliyyətini tənzimləyən qaydalar toplusudur",
+        "sistemin işləməsi üçün istifadə olunan texniki vasitələrin məcmusudur"
+      ],
+      correct: 4
+    },
+    {
+      id: 53,
+      text: "Məlumatların emalı sisteminin proqram təminatı...",
+      options: [
+        "informasiyanın yerləşdirilməsi üçün metod və vasitələrin toplusudur",
+        "sistemin inkişafının bütün mərhələlərində istifadə olunan alətlər toplusudir",
+        "sistemin yaradılması və işini tənzimləyən standartlar toplusudur",
+        "verilənlərin emalı sisteminin (DPS) yaradılması və istismarı üçün proqram alətləri dəstidir",
+        "informasiyadan istifadə qaydalarıdır"
+      ],
+      correct: 3
+    },
+    {
+      id: 54,
+      text: "Məlumat emalı sisteminin informasiya dəstəyi...",
+      options: [
+        "informasiyadan istifadə qaydalarıdır",
+        "verilənlərin emalı sisteminin (DPS) yaradılması və istismarı üçün proqram alətləri dəstidir",
+        "sistemin yaradılması və işini tənzimləyən standartlar toplusudur",
+        "informasiyanın saxlanması üçün metod və alətlər toplusudur",
+        "sistemin inkişafının bütün mərhələlərində istifadə olunan alətlər toplusudur"
+      ],
+      correct: 3
+    },
+    {
+      id: 55,
+      text: "Real vaxt rejimində məlumatların emalı sistemi...",
+      options: [
+        "kodlaşdırma sistemləri daxildir",
+        "əsas proqramları ehtiva edir",
+        "istifadəçi ilə sistem arasında daimi mesaj mübadiləsi baş verir",
+        "iş nəticələri bütün tapşırıq paketi tamamlandıqdan sonra verilir",
+        "iş zamanı obyektə avtomatik təsir göstərir"
+      ],
+      correct: 4
+    },
+    {
+      id: 56,
+      text: "Məlumatların emalı sistemi interaktiv rejimdə necə işləyir?",
+      options: [
+        "istifadəçi ilə sistem arasında davamlı mesaj mübadiləsi baş verir",
+        "işlərin nəticələri bütün tapşırıqlar toplusu tamamlandıqdan sonra yaradılır",
+        "kodlaşdırma sistemləri daxildir",
+        "əsas proqramları ehtiva edir",
+        "əməliyyat zamanı obyektə avtomatik təsir göstərir"
+      ],
+      correct: 0
+    },
+    {
+      id: 57,
+      text: "Məlumatların emalı sistemi toplu (paket) rejimdə necə işləyir?",
+      options: [
+        "istifadəçi ilə sistem arasında davamlı mesaj mübadiləsi baş verir",
+        "əsas proqramları ehtiva edir",
+        "əməliyyat zamanı obyektə avtomatik təsir göstərir",
+        "işlərin nəticələri bütün tapşırıqlar toplusu tamamlandıqdan sonra yaradılır",
+        "kodlaşdırma sistemləri daxildir"
+      ],
+      correct: 3
+    },
+    {
+      id: 58,
+      text: "Məlumat emalı sistemləri müxtəlif rejimlərdə işləyə bilər. DPS (məlumat emal sistemləri) hansı rejimlərdir?",
+      options: [
+        "açıq, qapalı",
+        "paket, interaktiv, real vaxt",
+        "sistem, texniki, məlumat",
+        "birbaşa, paralel, dairəvi",
+        "rejim 1, 2 və 3"
+      ],
+      correct: 1
+    },
+    {
+      id: 59,
+      text: "İdarəetmə funksiyaları dörd əsas idarəetmə mərhələsi nəzərə alınmaqla hər bir konkret halda yerinə yetirilir. Dördüncü hərəkət nədir?",
+      options: [
+        "mühasibat uçotu",
+        "həyata keçirilməsi",
+        "planlaşdırma",
+        "tənzimləmə (icra)",
+        "nəzarət və təhlil"
+      ],
+      correct: 3
+    },
+    {
+      id: 60,
+      text: "İdarəetmə funksiyaları dörd əsas idarəetmə mərhələsi nəzərə alınmaqla hər bir konkret halda yerinə yetirilir. Üçüncü hərəkət nədir?",
+      options: [
+        "mühasibat uçotu",
+        "həyata keçirilməsi",
+        "tənzimləmə",
+        "nəzarət və təhlil",
+        "planlaşdırma"
+      ],
+      correct: 3
+    },
+    {
+      id: 61,
+      text: "İdarəetmə funksiyaları dörd əsas idarəetmə mərhələsi nəzərə alınmaqla hər bir konkret halda yerinə yetirilir. Birinci mərhələ işin planlaşdırılmasıdır. Planlaşdırmadan sonra ikinci hərəkət nədir?",
+      options: [
+        "nəzarət və təhlil",
+        "həyata keçirilməsi",
+        "tənzimləmə",
+        "məlumat ötürülməsi",
+        "mühasibat uçotu"
+      ],
+      correct: 4
+    },
+    {
+      id: 62,
+      text: "İşin planlaşdırılması ilk idarəetmə funksiyasıdır. Planlaşdırmanın 3 növü vardır. Bunlar hansılardır?",
+      options: [
+        "Birinci mərhələ, ikinci mərhələ",
+        "Ümumi, fərdi, birləşmiş",
+        "Ön plan, orta yer",
+        "Uzunmüddətli (10 il), illik, operativ (gündəlik, həftəlik və s.)",
+        "Başlanğıc, irəliləmə, tənzimləmə"
+      ],
+      correct: 3
+    },
+    {
+      id: 63,
+      text: "İdarəetmə funksiyaları hər bir konkret halda dörd əsas idarəetmə mərhələsi nəzərə alınmaqla yerinə yetirilir. Hansı fəaliyyət ilk idarəetmə mərhələsidir?",
+      options: [
+        "tənzimləmə",
+        "nəzarət",
+        "mühasibat uçotu",
+        "işin planlaşdırılması",
+        "təhlil"
+      ],
+      correct: 3
+    },
+    {
+      id: 64,
+      text: "Mürəkkəb idarəetmə problemini həll etməyin ən yaxşı yolu nədir?",
+      options: [
+        "hər bir işçi üçün iş təsvirlərini hazırlamaq",
+        "analitik seçimi tətbiq edin",
+        "dəqiq məlumatları daxil edin",
+        "onu daha kiçik, fərdi tapşırıqlara bölün",
+        "ekspertləri cəlb edin"
+      ],
+      correct: 3
+    },
+    {
+      id: 65,
+      text: "İS-in funksional komponentləri bunlardır...",
+      options: [
+        "vəziyyətin operativ nümayişi",
+        "qarşılıqlı təsir mexanizmi",
+        "obyektin atributu",
+        "obyektin idarə edilməsi funksiyalarının toplusu",
+        "analitik emalın tətbiqi"
+      ],
+      correct: 3
+    },
+    {
+      id: 66,
+      text: "GIS sözü nə deməkdir?",
+      options: [
+        "kompüter şəbəkəsindəki qovşağın unikal şəbəkə ünvanı",
+        "təsvir edilən obyektlərin seçilməsi və ümumiləşdirilməsi",
+        "məlumatların ərazi bölgüsü nəzərə alınmaqla toplanması, idarə edilməsi və təhlili üçün rəqəmsal mühit",
+        "təbiət qanunlarını kəşf etmək və hadisələr və obyektlər arasında qarşılıqlı təsir mexanizmlərini anlamaq bacarığı",
+        "faydaları dərhal görünməyən qabaqcıl tədqiqatlar"
+      ],
+      correct: 2
+    },
+    {
+      id: 67,
+      text: "Tipik GIS inkişaf prosesi bir neçə mərhələdən ibarətdir. Beşinci mərhələ…",
+      options: [
+        "problemin və ya tapşırığın həlli konsepsiyasının müəyyən edilməsi",
+        "sistem üçün əsas tələblərin şifahi səviyyədə formalaşdırılması",
+        "mövzu sahəsinə və həll olunan problemlərin xüsusiyyətlərinə dair əlavə tədqiqatlar əsasında strukturun optimallaşdırılması",
+        "sistemin yaradılması üzrə ümumi tapşırığın təfərrüatlı şəkildə izah edilməsi",
+        "tədqiqatçıların qarşısında duran problemlərin metod və həll yollarının alqoritmləşdirilməsi"
+      ],
+      correct: 2
+    },
+    {
+      id: 68,
+      text: "\"Abstraksiya\" termini nə deməkdir?",
+      options: [
+        "dürüstlük",
+        "verilənlərin yazılması proseduru",
+        "ardıcıllıq",
+        "informasiya modellərinin yaradıldığı elementlər",
+        "saxlanılan informasiyanın optimallığı"
+      ],
+      correct: 1
+    },
+    {
+      id: 69,
+      text: "\"Məlumat atributu\" termini nə deməkdir?",
+      options: [
+        "kompüterin xarici və daxili yaddaşı arasında məlumat mübadiləsi vahidi olan informasiyanın bir hissəsi",
+        "informasiya vahidi",
+        "məlumatın xassələri",
+        "mürəkkəb informasiya modelinin strukturunu təsvir etmədən formal təqdimatı",
+        "obyektin xassələrindən birini təsvir edən elementar verilənlər"
+      ],
+      correct: 2
+    },
+    {
+      id: 70,
+      text: "\"Atribut\" termini nə deməkdir?",
+      options: [
+        "informasiya vahidi",
+        "kompüterin xarici və daxili yaddaşı arasında məlumat mübadiləsi vahidi olan informasiyanın bir hissəsi",
+        "məlumat mülkiyyəti",
+        "mürəkkəb informasiya modelinin strukturunu təsvir etmədən formal təqdimatı",
+        "obyektin xassələrindən birini təsvir edən elementar verilənlər"
+      ],
+      correct: 4
+    },
+    {
+      id: 71,
+      text: "Fiziki GIS modeli...",
+      options: [
+        "informasiyanın emalının bir addımına uyğun gələn informasiya vahididir",
+        "mürəkkəb informasiya modelinin strukturunu təsvir etmədən formal təsviridir",
+        "fiziki səviyyəli məlumatların saxlanması mühitinin modelidir",
+        "ümumi tiplər sinfi əsasında növlərin yaradılmasıdır",
+        "modellər və ya obyektlər toplusudur"
+      ],
+      correct: 2
+    },
+    {
+      id: 72,
+      text: "Avtomatik vektorlaşdırma nəyi əhatə edir?",
+      options: [
+        "obyektin başqa təbəqədəki obyektlə kəsişməsi",
+        "müəyyən bir məntiqi əmri təmsil edir",
+        "seçim yaradılması",
+        "mənbə qatında seçim",
+        "xüsusi proqramlardan istifadə edərək rastrdan vektor formatına çevrilmə, sonra redaktə"
+      ],
+      correct: 4
+    },
+    {
+      id: 73,
+      text: "İnteraktiv vektorlaşdırma zamanı nə baş verir?",
+      options: [
+        "obyekti skan edir",
+        "məlumat səs-küyünü aradan qaldırır",
+        "məlumat ötürmək üçün radio siqnallarından istifadə edir",
+        "bəzi əməliyyatlar avtomatik həyata keçirilir",
+        "obyektin şəklini çəkir"
+      ],
+      correct: 3
+    },
+    {
+      id: 74,
+      text: "Əl ilə vektorlaşdırma zamanı operator nə edir?",
+      options: [
+        "məlumat səs-küyünü aradan qaldırır",
+        "şəkildəki hər bir obyektin konturlarını siçan ilə çəkir",
+        "məlumat ötürmək üçün radio siqnallarından istifadə edir",
+        "obyektin şəklini çəkir, sonra məlumatları daxil edir",
+        "obyekti skan edir"
+      ],
+      correct: 1
+    },
+    {
+      id: 75,
+      text: "\"Ümumiləşdirmə\" anlayışı nədir?",
+      options: [
+        "əsas sistem tələblərinin formalaşdırılması",
+        "xüsusi problemlərin həlli üçün onların manipulyasiyası üçün verilənlər və üsullar toplusu",
+        "modelin, texnoloji və riyazi həllərin seçilməsi",
+        "məlumat həcmini azaltmaqla yanaşı, informasiya məzmununu qoruyan prosedurlar",
+        "sistemin yaradılması üzrə ümumi vəzifənin təfərrüatları"
+      ],
+      correct: 3
+    },
+    {
+      id: 76,
+      text: "\"Məlumatların manipulyasiyası\" anlayışı nə deməkdir?",
+      options: [
+        "əsas sistem tələblərinin formalaşdırılması",
+        "problem və ya tapşırıq üçün həll konsepsiyasının müəyyən edilməsi",
+        "modelin, texnoloji və riyazi həllərin seçilməsi",
+        "sistemin yaradılması üzrə ümumi vəzifənin təfərrüatları",
+        "müəyyən bir layihəni tamamlamaq üçün mövcud məlumatlar sistem tələblərinə cavab vermək üçün əlavə olaraq dəyişdirilməlidir"
+      ],
+      correct: 4
+    },
+    {
+      id: 77,
+      text: "Ümumiləşdirilmiş CİS-in qurulması üçün tipik çərçivə bir neçə mərhələdən ibarətdir. Son mərhələ...",
+      options: [
+        "problemin və ya tapşırığın həlli üçün konsepsiyanın müəyyən edilməsi",
+        "şifahi səviyyədə sistem üçün əsas tələblərin formalaşdırılması",
+        "sistemin tətbiqi, GIS mühitində həll edilməli olan zəruri vəzifələrin proqramlaşdırılması",
+        "sistemin yaradılması kimi ümumi tapşırığın təfərrüatları, şifahi tərtiblərdən sxematik və məntiqi əlaqəli təsvirə keçmək üçün təsvirlərin müəyyən edilməsi",
+        "metodların və tədqiqatçıların qarşısında duran problemlərin həlli yollarının alqoritmləşdirilməsi; modelin seçilməsi, texnoloji və riyazi həllər"
+      ],
+      correct: 2
+    },
+    {
+      id: 78,
+      text: "Ümumiləşdirilmiş CİS-in qurulması üçün tipik çərçivə bir neçə mərhələdən ibarətdir. Dördüncü mərhələ…",
+      options: [
+        "problemin və ya tapşırığın həlli üçün konsepsiyanın müəyyən edilməsi",
+        "strukturun optimallaşdırılması",
+        "sistemin yaradılması üzrə ümumi tapşırığın təfərrüatları, şifahi formalaşdırmadan sxematik və məntiqi əlaqəli təsvirə keçid üçün təsvirlərin müəyyən edilməsi",
+        "şifahi səviyyədə sistem üçün əsas tələblərin formalaşdırılması",
+        "tədqiqatçıların qarşısında duran problemlərin metodları və həlli yollarının alqoritmləşdirilməsi; modelin, texnoloji və riyazi həllərin seçilməsi"
+      ],
+      correct: 4
+    },
+    {
+      id: 79,
+      text: "Ümumiləşdirilmiş CİS-in qurulması üçün tipik çərçivə bir neçə mərhələdən ibarətdir. Üçüncü mərhələ isə…",
+      options: [
+        "sistemin yaradılması üzrə ümumi tapşırığın təfərrüatları, şifahi formalaşdırmadan sxematik və məntiqi əlaqəli təsvirə keçid üçün təsvirlərin müəyyən edilməsi",
+        "strukturun optimallaşdırılması",
+        "şifahi səviyyədə sistem üçün əsas tələblərin formalaşdırılması",
+        "problemin və ya tapşırığın həlli üçün konsepsiyanın müəyyən edilməsi",
+        "metodların və problemlərin həlli yollarının alqoritmləşdirilməsi"
+      ],
+      correct: 0
+    },
+    {
+      id: 80,
+      text: "Ümumiləşdirilmiş GIS-in qurulması üçün tipik bir sxem bir neçə mərhələdən ibarətdir. İkinci mərhələ isə…",
+      options: [
+        "metodların və həllərin alqoritmləşdirilməsi",
+        "sistemin yaradılması üzrə ümumi vəzifənin təfərrüatları",
+        "şifahi səviyyədə sistem üçün əsas tələblərin formalaşdırılması",
+        "strukturun optimallaşdırılması",
+        "problemin və ya tapşırığın həlli üçün konsepsiyanın müəyyən edilməsi: lazımi problemin həlli üsullarının seçilməsi, alqoritmlərin seçilməsi, GIS çərçivəsinin seçilməsi"
+      ],
+      correct: 4
+    },
+    {
+      id: 81,
+      text: "Ümumiləşdirilmiş GIS-in qurulması üçün tipik bir sxem bir neçə mərhələdən ibarətdir. Birinci mərhələ…",
+      options: [
+        "metodların və həllərin alqoritmləşdirilməsi",
+        "strukturun optimallaşdırılması",
+        "problemin və ya tapşırığın həlli üçün konsepsiyanın müəyyən edilməsi",
+        "sistemin yaradılması üzrə ümumi vəzifənin təfərrüatları",
+        "şifahi səviyyədə sistem üçün əsas tələblərin formalaşdırılması"
+      ],
+      correct: 4
+    },
+    {
+      id: 82,
+      text: "Geosistemləri öyrənən elmi fənnə… deyilir",
+      options: [
+        "kimyəvi elementlərin dövri cədvəli",
+        "makroanaliz",
+        "nəzəri təhlil",
+        "geoinformatika",
+        "informasiya coğrafiyası"
+      ],
+      correct: 3
+    },
+    {
+      id: 83,
+      text: "\"Vektorlaşdırma\" termini nə deməkdir?",
+      options: [
+        "məkan məlumatlarının əl ilə daxil edilməsi",
+        "ierarxik modellərin bəzi çatışmazlıqlarını aradan qaldırmağa yönəlmişdir",
+        "eyni elementlərin bir anda daxil edilməsi",
+        "rastr təsvirinin kompüter ekranında rəqəmsallaşdırılması prosesi",
+        "eyni elementlərin daxil edilməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 84,
+      text: "Rəqəmsallaşdırıcı nə üçün istifadə olunur?",
+      options: [
+        "eyni anda bir neçə elementin daxil edilməsindən istifadə etmək üçün",
+        "\"vur və öldür\" prinsipinə görə",
+        "rastr şəklin rəqəmləşdirilməsi üçün",
+        "məkan məlumatlarının əl ilə daxil edilməsi üçün",
+        "eyni elementlərin girişindən istifadə etmək üçün"
+      ],
+      correct: 3
+    },
+    {
+      id: 85,
+      text: "İstifadə olunan texniki vasitələrdən asılı olaraq iki məlumat daxiletmə üsulu fərqləndirilir. Bu üsullar nə adlanır?",
+      options: [
+        "sol, sağ",
+        "ilkin, ikinci dərəcəli",
+        "induksiya, deduksiya",
+        "birbaşa, dolayı",
+        "rəqəmsallaşdırma, vektorlaşdırma"
+      ],
+      correct: 4
+    },
+    {
+      id: 86,
+      text: "Metadata – bu nədir?",
+      options: [
+        "iyerarxik modellərin bəzi çatışmazlıqlarını aradan qaldırmaq üçün nəzərdə tutulmuşdur",
+        "birləşdirilmiş cədvəllər",
+        "əgər verilmiş obyektin həndəsəsi bir neçə təbəqəni əhatə edə bilirsə, belə obyektlərin atributları miras qala bilər",
+        "məlumatları vahid cədvəllərdə toplamaq",
+        "məlumatlar haqqında məlumatlar: kataloqlar, arayış kitabları, reyestrlər və rəqəmsal məlumat dəstlərini təsvir etməyin digər formaları"
+      ],
+      correct: 4
+    },
+    {
+      id: 87,
+      text: "Obyekt yönümlü modellər nə üçündür?",
+      options: [
+        "registrlər kimi",
+        "məlumatları vahid cədvəllərdə toplamaq",
+        "iyerarxik modellərin bəzi çatışmazlıqlarını aradan qaldırmaq üçün nəzərdə tutulmuşdur",
+        "əgər verilmiş obyektin həndəsəsi bir neçə təbəqəni əhatə edə bilirsə, belə obyektlərin atributları miras qala bilər",
+        "arayış kitabları və kataloqlar kimi"
+      ],
+      correct: 3
+    },
+    {
+      id: 88,
+      text: "Əlaqəli modellər nə üçündür?",
+      options: [
+        "arayış kitabları və kataloqlar kimi",
+        "iyerarxik modellərin bəzi çatışmazlıqlarını aradan qaldırmaq üçün nəzərdə tutulmuşdur",
+        "miras üçün",
+        "məlumatları vahid cədvəllərdə toplamaq",
+        "registrlər kimi"
+      ],
+      correct: 3
+    },
+    {
+      id: 89,
+      text: "Şəbəkə modelləri nə üçündür?",
+      options: [
+        "məlumatları vahid cədvəllərdə toplamaq",
+        "registrlər kimi",
+        "arayış kitabları və kataloqlar kimi",
+        "iyerarxik modellərin bəzi çatışmazlıqlarını aradan qaldırmaq üçün nəzərdə tutulmuşdur",
+        "miras üçün"
+      ],
+      correct: 3
+    },
+    {
+      id: 90,
+      text: "MrSID məlumat formatı hansı funksiyaya xidmət edir?",
+      options: [
+        "müəyyən bir çoxluğa daxil edilmiş yeni bir obyekt",
+        "məkan obyektlərinin koordinat cütləri toplusu kimi təsviri",
+        "məlumatların sıxılması üçün",
+        "effektləri üçün",
+        "rastr təsvirinin real coğrafi koordinatlara bağlanması haqqında məlumat ötürmək"
+      ],
+      correct: 2
+    },
+    {
+      id: 91,
+      text: "GeoSpot məlumat formatı hansı funksiyanı yerinə yetirir?",
+      options: [
+        "müəyyən dəstdə təqdim edilən yeni obyekt",
+        "effektləri üçün",
+        "məlumatların sıxılması üçün",
+        "rastr təsvirinin real coğrafi koordinatlara bağlanması haqqında məlumat ötürmək",
+        "məkan obyektlərinin koordinat cütləri toplusu kimi təsviri"
+      ],
+      correct: 3
+    },
+    {
+      id: 92,
+      text: "Çox sayda məlumat formatı var. Bir çox GIS sistemləri əsas rastr məlumat saxlama formatlarını dəstəkləyir. Aşağıdakılardan hansı GIS formatıdır?",
+      options: [
+        ".docx",
+        ".pptx",
+        "PCX",
+        ".xlsx",
+        "UUE"
+      ],
+      correct: 2
+    },
+    {
+      id: 93,
+      text: "Çox sayda məlumat formatı var. Bir çox GIS sistemləri əsas rastr məlumat saxlama formatlarını dəstəkləyir. Aşağıdakılardan hansı GIS formatıdır?",
+      options: [
+        "UUE",
+        ".docx",
+        "WMF",
+        ".xlsx",
+        ".pptx"
+      ],
+      correct: 2
+    },
+    {
+      id: 94,
+      text: "Çox sayda məlumat formatı var. Bir çox GIS sistemləri əsas rastr məlumat saxlama formatlarını dəstəkləyir. Aşağıdakılardan hansı GIS formatıdır?",
+      options: [
+        "UUE",
+        "BMP",
+        ".xlsx",
+        ".docx",
+        ".pptx"
+      ],
+      correct: 1
+    },
+    {
+      id: 95,
+      text: "Çox sayda məlumat formatı var. Bir çox GIS əsas rastr məlumat saxlama formatlarını dəstəkləyir. Aşağıdakılardan hansı GIS formatıdır?",
+      options: [
+        ".pptx",
+        "JPEG",
+        ".xlsx",
+        "UUE",
+        ".docx"
+      ],
+      correct: 1
+    },
+    {
+      id: 96,
+      text: "Coğrafi informasiya sistemləri …",
+      options: [
+        "dünyada müəyyən edilmiş həyat normaları və davranış qaydaları toplusudur",
+        "dizayn prinsipidir",
+        "təbii obyektlərin məcmusudur",
+        "kompüterləşdirilmiş məkan məlumat bazasıdır",
+        "ümumi sistemlər nəzəriyyəsidir"
+      ],
+      correct: 3
+    },
+    {
+      id: 97,
+      text: "Coğrafi informasiya sistemləri aşağıdakılar üçün nəzərdə tutulmuşdur:",
+      options: [
+        "verilənlər bazası cədvəllərini yaratmaq",
+        "təcrübəli mütəxəssisləri işə götürmək",
+        "coğrafi məlumatları ötürmək",
+        "məlumat məlumatlarını toplamaq",
+        "coğrafi məlumatları toplamaq"
+      ],
+      correct: 4
+    },
+    {
+      id: 98,
+      text: "Coğrafi informasiya sistemləri nə üçün yaradılmışdır?",
+      options: [
+        "coğrafi məlumatları dəyişdirmək",
+        "coğrafi məlumatları saxtalaşdırmaq",
+        "təcrübəli mütəxəssisləri işə götürmək",
+        "verilənlər bazası cədvəllərini yaratmaq",
+        "coğrafi məlumatları vizuallaşdırmaq"
+      ],
+      correct: 4
+    },
+    {
+      id: 99,
+      text: "GIS texnologiyası ArcGIS proqram məhsulları ailəsində bir neçə əsas sahədə inkişaf edir. Aşağıdakılardan hansı ArcGIS ailəsinə aid deyil?",
+      options: [
+        "Mobil GIS",
+        "Masaüstü ArcGIS",
+        "Müəssisə GIS",
+        "Server GIS",
+        "Stansiya GIS"
+      ],
+      correct: 4
+    },
+    {
+      id: 100,
+      text: "Rəqəmsal Topoqrafik Xəritələr (DTM) termini nəyi nəzərdə tutur?",
+      options: [
+        "kartoqrafik işarələrin xüsusi şərti dilinin istifadəsi",
+        "ərazinin ölçülməsi, obyektlərin formaları və ölçüləri",
+        "vəziyyətin operativ nümayişi",
+        "əvvəlcədən müəyyən edilmiş struktur və kodlardan istifadə etməklə maşın tərəfindən oxuna bilən mühitdə qeydə alınmış rəqəmsal ərazi modeli",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 101,
+      text: "CİS-in əsas xüsusiyyətlərindən biri...",
+      options: [
+        "həm nəzəri, həm də təcrübi-praktiki instrumental bazanın təkmilləşdirilməsi",
+        "məkan-zaman ümumiliyi",
+        "analitik emaldan istifadə",
+        "təbiət qanunlarını kəşf etmək və hadisələr və obyektlər arasında qarşılıqlı təsir mexanizmlərini anlamaq bacarığı",
+        "faydaları dərhal olmayan qabaqcıl tədqiqat"
+      ],
+      correct: 2
+    },
+    {
+      id: 102,
+      text: "GIS-in vacib xüsusiyyəti nədir?",
+      options: [
+        "xəritə proyeksiyalarının yerdəyişmə qanunu",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi",
+        "vahid koordinat fəzasından istifadə etməyə imkan verən obyektlərin coğrafi istinadı",
+        "Yerin sferik səthindən xəritə müstəvisinə keçidi təmin edən xüsusi xəritə proyeksiyalarının tətbiqi",
+        "kartoqrafik işarələrin xüsusi şərti dilinin istifadəsi"
+      ],
+      correct: 2
+    },
+    {
+      id: 103,
+      text: "Rəqəmsal xəritəçəkmənin tətbiqi sahələrindən biri…",
+      options: [
+        "koordinat sisteminin yaradılması",
+        "obyektlərin ərazisinin və ölçülünün qeydi",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi",
+        "hərbi işlərdən qaynaqlanan vəziyyətin operativ nümayişi",
+        "kartoqrafik işarələrin xüsusi şərti dilinin istifadəsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 104,
+      text: "Rəqəmsal xəritələrin əsas praktik tətbiqləri…",
+      options: [
+        "obyektlərin ərazisinin, formalarının və ölçülərinin ölçülməsi",
+        "kartoqrafik işarələrin xüsusi şərti dilinin istifadəsi",
+        "koordinat sisteminin yaradılması",
+        "mürəkkəb məkan hesablama məsələlərinin avtomatlaşdırılması",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 105,
+      text: "Aşağıdakılardan hansı rəqəmsal (kartoqrafik) model anlayışına aiddir?",
+      options: [
+        "Yerdəki obyektlərin yerini təyin etmək üçün istifadə edilən koordinat sistemi",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi",
+        "xəritəçəkmə obyektlərinin rəqəmsal formasında məntiqi və riyazi təsviri",
+        "obyektlərin ərazisinin, formasının və ölçüsünün ölçülməsi",
+        "müəyyən tipli və miqyaslı xəritələr"
+      ],
+      correct: 2
+    },
+    {
+      id: 106,
+      text: "Aşağıdakılardan hansı rəqəmsal xəritə anlayışına aiddir?",
+      options: [
+        "Yerdəki obyektlərin yerini təyin etmək üçün istifadə edilən koordinat sistemi",
+        "obyektlərin ərazisinin, formasının və ölçüsünün ölçülməsi",
+        "rəqəmsal formada obyektlərin xəritələşdirilməsinin məntiqi və riyazi təsviri",
+        "məzmunu müəyyən tipli və miqyaslı xəritənin məzmununa uyğun gələn rəqəmsal kartoqrafik model",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 107,
+      text: "229 Çox sayda məlumat formatı var. Bir çox GIS əsas rastr məlumat saxlama formatlarını dəstəkləyir. Aşağıdakılardan hansı GIS formatıdır?",
+      options: [
+        ".xlsx",
+        ".pptx",
+        ".docx",
+        "UUE",
+        "TIFF"
+      ],
+      correct: 4
+    },
+    {
+      id: 108,
+      text: "Rastr modellərindən istifadə zamanı hansı sual aktualdır?",
+      options: [
+        "ərazinin kəsişməsi",
+        "rəqəm uyğunluğu",
+        "koordinatları",
+        "raster məlumatların sıxılması",
+        "koordinat uyğunluğu"
+      ],
+      correct: 3
+    },
+    {
+      id: 109,
+      text: "Raster modelləri iki halda istifadə olunur. Birincisi, ərazinin mənbə şəkillərini saxlamaqdır. İkincisi...?",
+      options: [
+        "koordinatlar uyğunlaşdıqda",
+        "fərdi hüceyrə dəyərlərinə müraciət edərkən",
+        "kəsişmə nöqtəsində",
+        "qatlarda",
+        "tematik təbəqələri saxlamaq üçün"
+      ],
+      correct: 4
+    },
+    {
+      id: 110,
+      text: "Raster modelləri iki halda istifadə olunur. Birinci halda,...",
+      options: [
+        "kəsişmə nöqtəsində",
+        "qatlarda",
+        "koordinatlar uyğunlaşdıqda",
+        "orijinal ərazi şəkillərini saxlamaq üçün",
+        "fərdi hüceyrə dəyərlərinə müraciət edərkən"
+      ],
+      correct: 3
+    },
+    {
+      id: 111,
+      text: "Hər qövs necə başlayır və bitir?",
+      options: [
+        "fərdi hüceyrə dəyərlərinə müraciət etməkdə",
+        "ərazi obyektlərində",
+        "hərflər və rəqəmlərdə",
+        "ya başqa qövslə kəsişmə nöqtəsində, ya da başqa qövslərə aid olmayan qovşaqda",
+        "təbəqələrdə və rəvayətlərdə"
+      ],
+      correct: 3
+    },
+    {
+      id: 112,
+      text: "Topoloji informasiyada \"qovşaq\" nə deməkdir?",
+      options: [
+        "koordinatları",
+        "iki və ya daha çox qövsün kəsişməsidir",
+        "uyğun koordinatlar",
+        "ərazilərin kəsişməsi",
+        "uyğun rəqəmlər"
+      ],
+      correct: 1
+    },
+    {
+      id: 113,
+      text: "Qabaqcıl məkan statistikası əməliyyatları nə deməkdir?",
+      options: [
+        "Mövcud olanlara əsaslanaraq yeni atribut sahəsi dəyərlərini hesablamağa imkan verir",
+        "Geoobyektlərin məkan paylanmasının müəyyən edilməsi",
+        "Vektor geoobyektləri arasında məsafələrin müəyyən edilməsi",
+        "əsas statistik göstəricilərin hesablanmasına imkan verir",
+        "Vizuallaşdırma"
+      ],
+      correct: 1
+    },
+    {
+      id: 114,
+      text: "CİS-də məkan statistikası əməliyyatlarına təsviri nümunə statistikası daxildir. Təsviri nümunə statistikası hansı funksiyanı yerinə yetirir?",
+      options: [
+        "geoobyektlərin məkan paylanmasının təyini",
+        "piksel aşkarlanması",
+        "vektor xüsusiyyəti atribut məlumatı massivinin əsas statistik göstəricilərini (maksimum, minimum, orta və s.) hesablamaq imkanı verir.",
+        "rəng aşkarlanması",
+        "mövcud olanlar əsasında yeni atribut sahəsi dəyərlərinin hesablanması"
+      ],
+      correct: 2
+    },
+    {
+      id: 115,
+      text: "CİS-də məkan statistikası əməliyyatlarına aşağıdakılar daxildir: statistik atributların işlənməsi. Statistik atribut emalı nə deməkdir?",
+      options: [
+        "rəng aşkarlanması",
+        "vektor geoobyektləri arasında məsafələrin təyini",
+        "mövcud olanlar əsasında yeni atribut sahəsi dəyərlərinin hesablanması",
+        "əsas statistik göstəriciləri hesablamaq bacarığı",
+        "piksel aşkarlanması"
+      ],
+      correct: 3
+    },
+    {
+      id: 116,
+      text: "Vektorlar üzərində kartometrik əməliyyatlara aşağıdakılar daxildir:",
+      options: [
+        "vektor geoobyektləri arasında məsafələrin müəyyən edilməsi",
+        "rənglərin müəyyən edilməsi",
+        "piksellərin təyin edilməsi",
+        "geoobyektlərin məkan paylanmasının müəyyən edilməsi",
+        "mövcud olanlara əsaslanaraq yeni atribut sahələrinin dəyərlərinin hesablanması"
+      ],
+      correct: 0
+    },
+    {
+      id: 117,
+      text: "GIS-də vektor atribut analizinin əsas alt əməliyyatlarına aşağıdakılar daxildir:",
+      options: [
+        "uzunmüddətli zəmanət öhdəlikləri",
+        "obyektlərin atributlarına görə çeşidlənməsi və seçimlərin dəyişdirilməsi",
+        "dar ixtisas",
+        "xüsusi şərtlər davamlı olaraq təmin edilir",
+        "idarəetmə tədbirləri"
+      ],
+      correct: 1
+    },
+    {
+      id: 118,
+      text: "GIS-də vektor atribut analizinin əsas alt əməliyyatlarına aşağıdakılar daxildir:",
+      options: [
+        "dar ixtisas",
+        "xüsusi şərtlər davamlı olaraq təmin edilir",
+        "idarəetmə tədbirləri",
+        "obyektin axtarışı və onun yerini müəyyən bir atributla müəyyən etmək",
+        "uzunmüddətli zəmanət öhdəlikləri"
+      ],
+      correct: 3
+    },
+    {
+      id: 119,
+      text: "GIS-də vektor geoobyektlərinə baxmağın üstünlükləri bunlardır:",
+      options: [
+        "idarəetmə tədbirləri",
+        "davamlı olaraq təmin edilən xüsusi şərtlər",
+        "dar ixtisas",
+        "GIS-də müxtəlif coğrafi məlumatların birləşdirilməsi",
+        "uzunmüddətli zəmanət öhdəlikləri"
+      ],
+      correct: 3
+    },
+    {
+      id: 120,
+      text: "Xəritənin ümumiləşdirilməsi anlayışı nə deməkdir?",
+      options: [
+        "bu, xəritə proyeksiyalarının tərcümə qanunudur",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi",
+        "Yerin sferik səthindən xəritənin müstəvisinə keçidi təmin edən xüsusi xəritə proyeksiyalarının tətbiqi",
+        "kartoqrafik işarələrin xüsusi şərti dilinin istifadəsi",
+        "Yerdəki obyektlərin yerini təyin etmək üçün istifadə edilən koordinat sistemi"
+      ],
+      correct: 1
+    },
+    {
+      id: 121,
+      text: "Xəritənin \"simvolik təsviri\" anlayışı nə deməkdir?",
+      options: [
+        "bu, xəritə proyeksiyalarının tərcümə qanunudur",
+        "Yerdəki obyektlərin yerini təyin etmək üçün istifadə edilən koordinat sistemi",
+        "Yerin sferik səthindən xəritənin müstəvisinə keçidi təmin edən xüsusi xəritə proyeksiyalarının istifadəsi.",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi",
+        "kartoqrafik simvolların xüsusi şərti dilinin istifadəsi"
+      ],
+      correct: 4
+    },
+    {
+      id: 122,
+      text: "Xəritənin qurulmasının riyazi qanunu...",
+      options: [
+        "bu, xəritə proyeksiyalarının tərcümə qanunudur",
+        "Yerdəki obyektlərin yerini təyin etmək üçün istifadə edilən koordinat sistemi",
+        "kartoqrafik simvolların xüsusi şərti dilinin istifadəsi",
+        "təsvir olunan obyektlərin seçilməsi və ümumiləşdirilməsi",
+        "Yerin sferik səthindən xəritənin müstəvisinə keçidi təmin edən xüsusi xəritə proyeksiyalarının istifadəsi"
+      ],
+      correct: 4
+    },
+    {
+      id: 123,
+      text: "Xəritənin tərifi onun əsas xüsusiyyətlərini əks etdirir. Bu xüsusiyyətlərdən biri...",
+      options: [
+        "obyektin atributu",
+        "kainatın qanunları",
+        "təbiətin kimyəvi qanunları",
+        "xəritənin ümumiliyi",
+        "təbiətin fiziki qanunları"
+      ],
+      correct: 3
+    },
+    {
+      id: 124,
+      text: "Xəritənin tərifi onun əsas xüsusiyyətlərini əks etdirir. Bu xüsusiyyətlərdən biri...",
+      options: [
+        "obyektin atributu",
+        "kainatın qanunları",
+        "təbiətin kimyəvi qanunları",
+        "obyektin riyazi qanunu",
+        "təbiətin fiziki qanunları"
+      ],
+      correct: 3
+    },
+    {
+      id: 125,
+      text: "Yer səthinin riyazi olaraq müəyyən edilmiş, kiçildilmiş, ümumiləşdirilmiş təsvirinə nə deyilir?",
+      options: [
+        "atlas",
+        "qrafik",
+        "xəritə",
+        "rəsm",
+        "rəngləmə səhifəsi"
+      ],
+      correct: 2
+    },
+    {
+      id: 126,
+      text: "Kartoqrafiya ....",
+      options: [
+        "dünya haqqında obyektiv biliklər əldə etməyə yönəlmiş insan fəaliyyətinin növüdür",
+        "obyektiv biliyi inkişaf etdirməyə və sistemləşdirməyə yönəlmiş fəaliyyətdir",
+        "xəritələr elmidir",
+        "yeni biliklərin axtarışı və istehsalıdır",
+        "təbiətdə və cəmiyyətdə cisim və hadisələrin fəzada düzülməsini öyrənmək, modelləşdirmək və təmsil etmək elmidir"
+      ],
+      correct: 4
+    },
+    {
+      id: 127,
+      text: "\"Məkan məlumatları\" termini nə deməkdir?",
+      options: [
+        "məlumatın təkrar istifadə edilə bilən, rəsmiləşdirilmiş təsviri",
+        "kosmosda yeni biliklərin axtarışı və istehsalı",
+        "kartoqrafik simvolların xüsusi şərti dilinin istifadəsi",
+        "fəza obyektləri və onların çoxluqları haqqında məlumatlar",
+        "ətraf mühitin modelləşdirilməsi üçün çevik alət"
+      ],
+      correct: 3
+    },
+    {
+      id: 128,
+      text: "\"Məkan ünvanı\" termini nə deməkdir?",
+      options: [
+        "Poçt məqsədləri üçün istifadə edilən obyektin kosmosda yerləşməsinin şərti kodlaşdırılması.",
+        "IP əsaslı kompüter şəbəkəsindəki qovşağın unikal şəbəkə ünvanı.",
+        "Poçt qutusunu unikal şəkildə müəyyən edən qeyd.",
+        "hər bir bina, tikili, torpaq sahəsi, su, meşə və digər təbii sərvətlərin öz ünvanı var.",
+        "Kompüter şəbəkəsi avadanlığının hər bir hissəsinə təyin edilmiş unikal identifikator."
+      ],
+      correct: 3
+    },
+    {
+      id: 129,
+      text: "Müasir elm olan Rəqəmsal kartoqrafiyanın əsas vəzifələri ?",
+      options: [
+        "müxtəlif tarixi dövrlərdə baş vermiş hadisələri, prosesləri və hadisələri öyrənmək",
+        "tarixi təcrübədən istifadə etməklə",
+        "cəmiyyətin tarixi inkişafının vahid mənzərəsinin yaradılması",
+        "ətraf aləm haqqında məlumatların toplanması, ümumiləşdirilməsi, sistemləşdirilməsi və işlənməsi",
+        "yazılı, maddi və şifahi mənbələrlə işləmək"
+      ],
+      correct: 3
+    },
+    {
+      id: 130,
+      text: "GIS-də vektor geoobyektlərinə baxmağın üstünlükləri bunlardır:",
+      options: [
+        "idarəetmə tədbirləri",
+        "dar ixtisas",
+        "uzunmüddətli zəmanət öhdəlikləri",
+        "geoobyektləri seçmək və müəyyən etmək bacarığı",
+        "davamlı olaraq təmin edilən xüsusi şərtlər"
+      ],
+      correct: 3
+    },
+    {
+      id: 131,
+      text: "GIS-də vektor geoobyektlərinə baxmağın üstünlükləri bunlardır:",
+      options: [
+        "davamlı olaraq təmin edilən xüsusi şərtlər",
+        "idarəetmə tədbirləri",
+        "uzunmüddətli zəmanət öhdəlikləri",
+        "dar ixtisas",
+        "rahat naviqasiya"
+      ],
+      correct: 4
+    },
+    {
+      id: 132,
+      text: "CİS-də vektor analizinin əsas növləri bir neçə istiqamətə malikdir. Onlardan biri...",
+      options: [
+        "kəşfiyyat təhlili",
+        "proqnozlaşdırıcı təhlil",
+        "səbəb-nəticə təhlili",
+        "şəbəkə təhlili",
+        "induktiv analiz"
+      ],
+      correct: 3
+    },
+    {
+      id: 133,
+      text: "CİS-də vektor analizinin əsas növləri bir neçə istiqamətə malikdir. Onlardan biri...",
+      options: [
+        "kəşfiyyat analizi",
+        "İlkin məkan analizi",
+        "səbəb-nəticə təhlili",
+        "proqnoz analizi",
+        "induktiv analiz"
+      ],
+      correct: 1
+    },
+    {
+      id: 134,
+      text: "CİS-də vektor analizinin əsas növləri bir neçə qoldan ibarətdir. Onlardan biri...",
+      options: [
+        "səbəb-nəticə təhlili",
+        "proqnozlaşdırıcı təhlil",
+        "kəşfiyyat təhlili",
+        "induktiv analiz",
+        "məkan statistikası"
+      ],
+      correct: 4
+    },
+    {
+      id: 135,
+      text: "CİS-də vektor analizinin əsas növləri bir neçə qoldan ibarətdir. Onlardan biri...",
+      options: [
+        "proqnozlaşdırıcı təhlil",
+        "kəşfiyyat təhlili",
+        "induktiv analiz",
+        "elementar məkan analizi",
+        "səbəb və nəticə təhlili"
+      ],
+      correct: 3
+    },
+    {
+      id: 136,
+      text: "Topoloji məlumatı təsvir etmək üçün hansı elementlərdən istifadə olunur?",
+      options: [
+        "kodlar",
+        "ərazi obyektləri",
+        "hərflər və rəqəmlər",
+        "məlumat qovşaqlar və qövslər dəsti ilə təsvir olunur",
+        "koordinatları"
+      ],
+      correct: 3
+    },
+    {
+      id: 137,
+      text: "Vektor topoloji modelləri hansı məlumatları ehtiva edir?",
+      options: [
+        "məkan obyektlərinin obyektlərin həndəsəsini təsvir edən koordinat cütləri (vektorlar) toplusu kimi təsviri",
+        "koordinatları",
+        "yüksəkliklər və ya dərinliklər",
+        "obyektlərin yaxınlığı, yaxınlığı və vektor obyektlərinin nisbi mövqelərinin digər xüsusiyyətləri haqqında məlumat",
+        "müəyyən çoxluğa təqdim edilən hər hansı yeni obyekt, çoxluğun elementlərinin xassəsidir"
+      ],
+      correct: 3
+    },
+    {
+      id: 138,
+      text: "Rastr məlumatlarının dəqiqliyi necə müəyyən edilir?",
+      options: [
+        "obyektin uzunluğu və eni",
+        "koordinat cütləri toplusu",
+        "digər obyektlərə münasibətdə",
+        "hüceyrə ölçüsü",
+        "ərazi obyektləri"
+      ],
+      correct: 3
+    },
+    {
+      id: 139,
+      text: "Raster verilənlər strukturu anlayışı nə deməkdir?",
+      options: [
+        "obyektin hissələri arasında əlaqələr toplusu",
+        "bu, cisimlərin həndəsəsini təsvir edən koordinat cütləri (vektorlar) dəsti kimi məkan obyektlərinin təsviridir.",
+        "yaxın enerji səviyyələri və spektral xətlər qrupu",
+        "hər bir hüceyrədə obyekti xarakterizə edən yalnız bir dəyər olan iki ölçülü şəbəkə",
+        "müəyyən çoxluğa daxil edilən yeni obyekt, çoxluğun elementlərinin xassəsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 140,
+      text: "Vektor strukturu anlayışı nə deməkdir?",
+      options: [
+        "kartoqrafik məlumatların sıxılması",
+        "məkanın piksel şəbəkəsi ilə bölünməsi",
+        "relyefin rəqəmsal modelinin yaradılması",
+        "coğrafi obyektlərin nöqtə, xətt və poliqonlarla koordinatlar əsasında təsviri",
+        "coğrafi məlumatların peykdən alınması"
+      ],
+      correct: 3
+    },
+    {
+      id: 141,
+      text: "Vektor məlumat strukturu nə deməkdir?",
+      options: [
+        "X, Y, Z koordinatları toplusu",
+        "X, Z koordinatları",
+        "məlumatların ikiölçülü şəbəkə kimi təqdim edilməsi",
+        "X, Y koordinatları cütü",
+        "məkan xüsusiyyətlərinin koordinat cütləri toplusu kimi təqdim edilməsi"
+      ],
+      correct: 4
+    },
+    {
+      id: 142,
+      text: "Aşağıdakılardan hansı forma fayl formatıdır?",
+      options: [
+        ".xml",
+        ".docx",
+        ".fhp",
+        ".shp",
+        ".kml"
+      ],
+      correct: 3
+    },
+    {
+      id: 143,
+      text: "Coğrafi məlumat modelində laylara hansı ümumi xüsusiyyət aiddir?",
+      options: [
+        "rastr məlumatları ilə",
+        "vektor məlumat strukturu",
+        "koordinat sistemi",
+        "geolokasiya",
+        "proyeksiya sistemi"
+      ],
+      correct: 3
+    },
+    {
+      id: 144,
+      text: "Peyk şəkillərinin rəng dərinliyi (bir pikselin göstərə biləcəyi rənglərin sayı) nədir?",
+      options: [
+        "həndəsi həll",
+        "üfüqi həll",
+        "müvəqqəti həll",
+        "radiometrik rezolyusiya",
+        "spektral həll"
+      ],
+      correct: 3
+    },
+    {
+      id: 145,
+      text: "Aşağıdakılardan hansı rənglər işıq spektrində yerləşən əsas rənglərdir?",
+      options: [
+        "ağ, qara",
+        "yaşıl, qara",
+        "sarı, qırmızı, qara",
+        "göy, yaşıl, qırmızı",
+        "bənövşəyi, narıncı, qırmızı"
+      ],
+      correct: 3
+    },
+    {
+      id: 146,
+      text: "Şəkildəki ən qaranlıq piksellə ən parlaq piksel arasındakı fərq nədir?",
+      options: [
+        "rəng",
+        "çalar",
+        "histoqram",
+        "rəng dərinliyi",
+        "kontrast"
+      ],
+      correct: 4
+    },
+    {
+      id: 147,
+      text: "Məkan məlumat növü \"nöqtə\" haqqında aşağıdakı mülahizələrdən hansı yanlışdır?",
+      options: [
+        "ağac, dirək və s.",
+        "həcmi və sahəsi yoxdur",
+        "adətən X, Y-də bir cüt koordinatla təmsil olunur",
+        "həcmi və sahəsi var",
+        "diskret nöqtələrin yerlərini müəyyən edir"
+      ],
+      correct: 3
+    },
+    {
+      id: 148,
+      text: "Aşağıdakı proyeksiyalardan hansında dünya 1800-cü meridiandan başlayaraq 60 dərəcə uzunluqda 60 hissəyə bölünür?",
+      options: [
+        "düzbucaqlı proyeksiya",
+        "universal silindirik çıxıntısı",
+        "universal konus çıxıntısı",
+        "universal Transvers Merkator",
+        "polikonik proyeksiya"
+      ],
+      correct: 3
+    },
+    {
+      id: 149,
+      text: "Aşağıda qurunun durğun dəniz səthi kimi davam etdiyi səthin adı nədir?",
+      options: [
+        "kürə",
+        "meydan",
+        "ellipsoid",
+        "dairə",
+        "geoid"
+      ],
+      correct: 4
+    },
+    {
+      id: 150,
+      text: "Aşağıdakı strukturlardan hansı rastr məlumat formatındadır? I. Peyk görüntüləri II. Aerofotoşəkillər III. Skan edilmiş xəritələr",
+      options: [
+        "I və II",
+        "yalnız I",
+        "yalnız II",
+        "I, II və III",
+        "II və III"
+      ],
+      correct: 3
+    },
+    {
+      id: 151,
+      text: "Rəngli təsvirlər hazırlamaq üçün minimum neçə zolaq lazımdır?",
+      options: [
+        "4",
+        "7",
+        "6",
+        "3",
+        "5"
+      ],
+      correct: 3
+    },
+    {
+      id: 152,
+      text: "Məkan məlumatlarını təqdim etmək üçün CİS-də hansı verilənlər strukturlarından istifadə olunur?",
+      options: [
+        "massiv",
+        "vektor və rastr",
+        "ağac",
+        "massiv və yığın",
+        "matris"
+      ],
+      correct: 1
+    },
+    {
+      id: 153,
+      text: "Atribut məlumatları...",
+      options: [
+        "məlumatları dəyişdirilə bilməyən məlumatlar",
+        "müəyyən bir ərazinin məlumatları",
+        "saxlanmayan məlumatlar",
+        "məkan obyektlərinin hərf-rəqəm şəklində ifadə olunan keyfiyyət və ya kəmiyyət xüsusiyyətləri",
+        "analoq formada ifadə edilən fəza obyektlərinin xüsusiyyətləri"
+      ],
+      correct: 3
+    },
+    {
+      id: 154,
+      text: "Səthlər necə təmsil olunur?",
+      options: [
+        "bir ölçülü, bir ölçüsü olan - uzunluq",
+        "alqoritmlər",
+        "X koordinatları",
+        "Y koordinatları",
+        "sahə obyektlərinə hündürlük dəyərlərinin əlavə edilməsi ilə"
+      ],
+      correct: 4
+    },
+    {
+      id: 155,
+      text: "Çoxbucaqlılar necə təmsil olunur?",
+      options: [
+        "bir ölçülü, bir ölçüsü olan - uzunluq",
+        "Y koordinatları",
+        "X koordinatları",
+        "koordinat cütləri dəsti (X, Y) və ya qapalı konturu təmsil edən xətt tipli obyektlər dəsti kimi",
+        "alqoritmlər"
+      ],
+      correct: 3
+    },
+    {
+      id: 156,
+      text: "Aşağıdakı obyektlərdən hansı xətti cisim hesab olunur?",
+      options: [
+        "ovalıqlar",
+        "sahə",
+        "şəhər",
+        "ev",
+        "çaylar"
+      ],
+      correct: 4
+    },
+    {
+      id: 157,
+      text: "Xətti obyektlər necə təsvir olunur?",
+      options: [
+        "X koordinatları",
+        "uzunluğu və eni var",
+        "X, Y koordinatları toplusu",
+        "bir ölçülü, bir ölçüsü olan - uzunluq",
+        "Y koordinatları"
+      ],
+      correct: 2
+    },
+    {
+      id: 158,
+      text: "Aşağıdakı obyektlərdən hansı nöqtə obyektləri hesab olunur?",
+      options: [
+        "sahə",
+        "relyef konturları",
+        "çay",
+        "şəhər",
+        "ovalıqlar"
+      ],
+      correct: 2
+    },
+    {
+      id: 159,
+      text: "Nöqtə cisimləri necə təsvir olunur?",
+      options: [
+        "X koordinatları",
+        "riyazi alqoritmlərdən istifadə etməklə",
+        "X, Y, Z koordinatları toplusu",
+        "Y koordinatları",
+        "bir cüt X, Y koordinatları ilə"
+      ],
+      correct: 4
+    },
+    {
+      id: 160,
+      text: "Nöqtəli obyektlər ....obyektlərdir",
+      options: [
+        "tək elementli kod",
+        "qapalı konturu təmsil edən",
+        "X, Y, Z koordinatları toplusu",
+        "hər biri fəzada yalnız bir nöqtədə yerləşən",
+        "bir mərhələli tikinti"
+      ],
+      correct: 3
+    },
+    {
+      id: 161,
+      text: "Hansı qrafik obyektlər fəza obyektlərini təmsil edir?",
+      options: [
+        "dairə, xətt, üçbucaq",
+        "CFont, Cbitmap",
+        "CRgn, CBrush",
+        "nöqtələr, xətlər, bölgələr və səthlər",
+        "vektorlar və cədvəllər"
+      ],
+      correct: 3
+    },
+    {
+      id: 162,
+      text: "Sahə tədqiqatının materialları əsasən hansı mənbələrdən əldə edilir?",
+      options: [
+        "dövlət statistika xidmətlərindən alınan məlumatlar",
+        "ərazi istinadı olan xəritələrdən",
+        "topoqrafik məlumatlardan",
+        "mühəndislik və geodeziya tədqiqatlarından",
+        "GIS baza qatından"
+      ],
+      correct: 3
+    },
+    {
+      id: 163,
+      text: "Uzaqdan zondlama məlumatları (RSD) əsasən hansı mənbələrdən əldə edilir?",
+      options: [
+        "georeferanslı xəritələrdən",
+        "mühəndislik və geodeziya tədqiqatlarından",
+        "dövlət statistika orqanlarının məlumatları",
+        "yerüstü və hava tədqiqatları",
+        "GIS baza qatından"
+      ],
+      correct: 3
+    },
+    {
+      id: 164,
+      text: "Uzaqdan zondlama məlumatları (RSD) əsasən hansı mənbələrdən əldə edilir?",
+      options: [
+        "georeferanslı xəritələrdən",
+        "dövlət statistika orqanlarının məlumatları",
+        "mühəndislik və geodeziya tədqiqatlarından",
+        "kosmik vasitələrdən",
+        "GIS baza qatından"
+      ],
+      correct: 3
+    },
+    {
+      id: 165,
+      text: "GIS formalaşması üçün məlumat mənbələrinə...",
+      options: [
+        "istənilən formatda istənilən məlumat",
+        "tematik materiallar",
+        "siyasi vəziyyət",
+        "statistik məlumatlar",
+        "hava proqnozu"
+      ],
+      correct: 3
+    },
+    {
+      id: 166,
+      text: "Aşağıdakılar GIS-in formalaşması üçün məlumat mənbəyi kimi xidmət edir:...",
+      options: [
+        "tematik materiallar",
+        "hər hansı bir formatda",
+        "hava proqnozu",
+        "sahə tədqiqatı materialları",
+        "siyasi vəziyyət"
+      ],
+      correct: 3
+    },
+    {
+      id: 167,
+      text: "Aşağıdakılar GIS-in formalaşması üçün məlumat mənbəyi kimi xidmət edir:...",
+      options: [
+        "hava proqnozu",
+        "tematik materiallar",
+        "siyasi vəziyyət",
+        "uzaqdan zondlama məlumatları",
+        "hər hansı bir formatda"
+      ],
+      correct: 3
+    },
+    {
+      id: 168,
+      text: "Aşağıdakılar GIS-in formalaşması üçün məlumat mənbəyi kimi xidmət edir:...",
+      options: [
+        "axtarış görünürlüğünü yaratmaq",
+        "istənilən hər hansı bir format",
+        "hava proqnozu",
+        "kartoqrafik və tematik materiallar",
+        "siyasi vəziyyət"
+      ],
+      correct: 3
+    },
+    {
+      id: 169,
+      text: "CİS-də informasiya obyekt haqqında biliklərimizin həcmini müəyyən edən verilənlər toplusu kimi başa düşülür. Bu kontekstdə biliyə ... kimi baxmaq olar.",
+      options: [
+        "kod seçimi",
+        "axtarış görünürlüğünü yaratmaq",
+        "informasiyanın təfsiri nəticəsi",
+        "məlumat seçimi",
+        "analitika"
+      ],
+      correct: 2
+    },
+    {
+      id: 170,
+      text: "CİS-də məlumat... kimi başa düşülür.",
+      options: [
+        "çərçivə seçimi",
+        "analitika",
+        "axtarış görünürlüğünü yaratmaq",
+        "obyekt haqqında biliklərimizin həcmini təyin edən məlumatlar toplusu",
+        "kodun köhnəlməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 171,
+      text: "Xəritədə regionun yeri haqqında məlumat daşıyan, verilənlər siniflərinə görə rəngli və kölgəli olan sadə xəritə necə adlanır?",
+      options: [
+        "xüsusi",
+        "fiziki",
+        "orta ölçü",
+        "tematik",
+        "general"
+      ],
+      correct: 3
+    },
+    {
+      id: 172,
+      text: "Coğrafi koordinat sistemində neçə meridional dairə var?",
+      options: [
+        "240",
+        "180",
+        "90",
+        "360",
+        "45"
+      ],
+      correct: 3
+    },
+    {
+      id: 173,
+      text: "Rastr verilənlər modelində aşağıdakı strukturlardan hansı istifadə olunur?",
+      options: [
+        "xətt",
+        "dairə",
+        "nöqtə",
+        "şəbəkə",
+        "bucaq"
+      ],
+      correct: 3
+    },
+    {
+      id: 174,
+      text: "Aşağıdakılardan hansı dünyanın bütün və ya bir hissəsinin miqyasının quş baxışından düz müstəviyə endirilməsi prosesinin ümumi adıdır?",
+      options: [
+        "koordinat sistemi",
+        "data",
+        "proyeksiya",
+        "xəritə",
+        "şəkil"
+      ],
+      correct: 2
+    },
+    {
+      id: 175,
+      text: "Aşağıdakı coğrafi xüsusiyyətlərdən hansı çoxbucaqlı məlumat növünə ən uyğun gəlir?",
+      options: [
+        "magistral yol",
+        "bağlama küncü",
+        "axırlar",
+        "əkin sahəsi",
+        "lampa dirəyi"
+      ],
+      correct: 3
+    },
+    {
+      id: 176,
+      text: "Aşağıdakılardan hansı coğrafi informasiya sisteminin serverinin funksiyasına aid deyil?",
+      options: [
+        "müştəriyə məlumat göndərir",
+        "verilənləri təmsil edir",
+        "tələb olunan məlumatları yükləyir",
+        "verilənləri tələb edir",
+        "sorğuya cavab verir"
+      ],
+      correct: 3
+    },
+    {
+      id: 177,
+      text: "Aşağıdakılardan hansı məkan məlumatlarının xassələrinə aid deyil?",
+      options: [
+        "kosmos",
+        "proyeksiya",
+        "növ",
+        "yerdəyişmə",
+        "ölçü"
+      ],
+      correct: 3
+    },
+    {
+      id: 178,
+      text: "Coğrafi informasiya sistemlərində məkan məlumatları aşağıdakı suallardan hansını anlamağa kömək edir?",
+      options: [
+        "nə vaxt",
+        "kim",
+        "necə",
+        "bəli",
+        "harada"
+      ],
+      correct: 4
+    },
+    {
+      id: 179,
+      text: "Peyk görüntülərinin kontrastını yaxşılaşdırmaq üçün istifadə edilən histoqramma bərabərləşdirmə metodu ilə bağlı aşağıda verilənlərdən hansı cavab yanlışdır?",
+      options: [
+        "tapılma ehtimalı yüksək olan piksellər göstərilir",
+        "düzgün cavab yoxdur",
+        "aşağı kontrastlı şəkillərə aiddir",
+        "yüksək kontrastlı şəkillərə tətbiq edilir",
+        "tapılma ehtimalı az olan piksellər bir-birinə daha yaxın yerləşdirilir"
+      ],
+      correct: 3
+    },
+    {
+      id: 180,
+      text: "Aşağıdakılardan hansı yüksək fəza ayırdetmə qabiliyyətinə malik peyk məlumatlarının ümumi xarakteristikası deyil?",
+      options: [
+        "yavaş şəkil emal sürəti",
+        "aid olanı yoxdur",
+        "yüksək məkan dəqiqliyi",
+        "böyük piksel ölçüsü",
+        "böyük fayl ölçüsü"
+      ],
+      correct: 3
+    },
+    {
+      id: 181,
+      text: "Aşağıdakı vektor məlumat formatlarından hansı nöqtə xüsusiyyəti kimi təqdim edilə bilər?",
+      options: [
+        "təpə",
+        "yol",
+        "magistral",
+        "çay",
+        "axın"
+      ],
+      correct: 0
+    },
+    {
+      id: 182,
+      text: "8 bitlik rəng dərinliyi ilə bir piksel neçə rəngdən ibarət ola bilər?",
+      options: [
+        "64",
+        "32",
+        "16",
+        "256",
+        "128"
+      ],
+      correct: 3
+    },
+    {
+      id: 183,
+      text: "Peyk təsvirində lentlərin sayı aşağıdakılardan hansıdır?",
+      options: [
+        "həndəsi həll",
+        "metroloji həlli",
+        "radiometrik rezolyusiya",
+        "spektral həll",
+        "müvəqqəti həll"
+      ],
+      correct: 3
+    },
+    {
+      id: 184,
+      text: "Aşağıdakılardan hansı peyk təsvirində təfərrüat səviyyəsini və Yerdəki pikselin əhatə etdiyi sahəni müəyyən edir?",
+      options: [
+        "həndəsi həll",
+        "müvəqqəti həll",
+        "spektral həll",
+        "metroloji həlli",
+        "radiometrik rezolyusiya"
+      ],
+      correct: 0
+    },
+    {
+      id: 185,
+      text: "Nöqtədən keçən paralel çevrədən ekvatora qədər olan bucaq məsafəsi necə adlanır?",
+      options: [
+        "uzunluq",
+        "meridian",
+        "dərinlik",
+        "ellipsoid",
+        "enlik"
+      ],
+      correct: 4
+    },
+    {
+      id: 186,
+      text: "Hər hansı bir nöqtənin üfüqi və şaquli vəziyyətini təyin etmək üçün istifadə olunan istinad səthi necə adlanır?",
+      options: [
+        "proyeksiya sistemi",
+        "coğrafi koordinat",
+        "koordinat sistemi",
+        "verilənlər",
+        "həndəsi koordinatlar"
+      ],
+      correct: 2
+    },
+    {
+      id: 187,
+      text: "Rəqəmsal relyef modeli nədir?",
+      options: [
+        "insan təxəyyülündə çəkilmiş təsvirləri təmsil edir",
+        "modelləşdirmə prosesi zamanı alınan nəticələr arasında uyğunluq dərəcəsi",
+        "öyrənilməsi başqa sistem haqqında məlumat əldə etmək vasitəsi kimi xidmət edən sistem",
+        "müəyyən relyef sahəsinin koordinatlarının və yüksəkliklərinin riyazi təsviri",
+        "problemin konkret, aşkar şərtlərinin yerinə yetirilməsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 188,
+      text: "GIS tətbiqindən asılı olaraq çox çevikdir. Onlar istifadəçilərə imkan verir:",
+      options: [
+        "müştəri loyallığını artırmaq",
+        "mobil proqramlar yaratmaq üçün istifadə etmək",
+        "məlumatları paketləmək",
+        "verilənləri redaktə etmək",
+        "müştəriləri cəlb etmək"
+      ],
+      correct: 3
+    },
+    {
+      id: 189,
+      text: "GIS tətbiqindən asılı olaraq çox çevikdir. Onlar istifadəçilərə imkan verir:",
+      options: [
+        "müştəri loyallığını artırmaq",
+        "mobil proqramlar yaratmaq üçün istifadə etmək",
+        "məlumatları paketləmək",
+        "məkan məlumatlarını təhlil etmək",
+        "müştəriləri cəlb etmək"
+      ],
+      correct: 3
+    },
+    {
+      id: 190,
+      text: "GIS tətbiqindən asılı olaraq çox çevikdir. Onlar istifadəçilərə imkan verir",
+      options: [
+        "mobil proqramlar yaratmaq üçün ondan istifadə etmək",
+        "müştəriləri cəlb etmək",
+        "müştəri əlaqəsini gücləndirmək",
+        "interaktiv sorğular yaratmaq",
+        "məlumatları paketləmək"
+      ],
+      correct: 3
+    },
+    {
+      id: 191,
+      text: "Aşağıdakı rənglərdən hansı görünən spektrdə əsasdır?",
+      options: [
+        "sarı, mavi, narıncı",
+        "qəhvəyi, qara, yaşıl",
+        "göy, sarı, yaşıl",
+        "qırmızı, bənövşəyi, qara",
+        "göy, yaşıl, qırmızı"
+      ],
+      correct: 4
+    },
+    {
+      id: 192,
+      text: "Geoməlumat modelində laylar hansı ümumi xüsusiyyətinə görə qruplaşdırılır?",
+      options: [
+        "geolokasiya",
+        "koordinat sistemi",
+        "proyeksiya sistemi",
+        "qatlar",
+        "vektor məlumat strukturu"
+      ],
+      correct: 0
+    },
+    {
+      id: 193,
+      text: "Aşağıdakı suallardan hansı coğrafi informasiya sistemlərində məkan məlumatlarını anlamağa kömək edir?",
+      options: [
+        "necə",
+        "niyə",
+        "nə vaxt",
+        "harada",
+        "nə"
+      ],
+      correct: 3
+    },
+    {
+      id: 194,
+      text: "CİS-də proqramlaşdırma dilindən istifadə etməklə yeni proqramlar yaradıla bilər. Aşağıdakılardan hansı kodlaşdırma üçün istifadə edilə bilər?",
+      options: [
+        "Mercury",
+        "Limbo",
+        "Curry",
+        "Python",
+        "Prolog"
+      ],
+      correct: 3
+    },
+    {
+      id: 195,
+      text: "CİS-də proqramlaşdırma dilindən istifadə etməklə yeni proqramlar yaradıla bilər. Aşağıdakılardan hansı kodlaşdırma üçün istifadə edilə bilər?",
+      options: [
+        "С++",
+        "Mercury",
+        "Prolog",
+        "Curry",
+        "Limbo"
+      ],
+      correct: 0
+    },
+    {
+      id: 196,
+      text: "Aşağıdakılardan hansı interaktiv xəritələr üçün açıq mənbəli Javascript kitabxanasıdır?",
+      options: [
+        "PostGIS",
+        "ArGIS",
+        "Geoserver",
+        "QGIS",
+        "Leaflet"
+      ],
+      correct: 4
+    },
+    {
+      id: 197,
+      text: "QGIS-in ən heyrətamiz xüsusiyyətlərindən biri...",
+      options: [
+        "proqramçılar üçün faydalı olmaq",
+        "buludlu şəraitdə işləmək",
+        "mövcud məlumatların çevrilməsi alətlərini təkmilləşdirmək",
+        "istifadəçiyə uyğunlaşma bacarığı",
+        "daxil olan məlumatların təhlili"
+      ],
+      correct: 3
+    },
+    {
+      id: 198,
+      text: "CİS-də məkan məlumatlarının hansı növü obyekt əsaslı adlanır?",
+      options: [
+        "kosmetik",
+        "nöqtə",
+        "yerli",
+        "vektor",
+        "rastr"
+      ],
+      correct: 3
+    },
+    {
+      id: 199,
+      text: "GIS çox mürəkkəb alətlərdir; onların çox şeyə imkan verən coğrafi məlumat bazası var. Aşağıdakılardan hansı mümkün deyil?",
+      options: [
+        "interaktiv sorğular yaratmaq",
+        "istifadəçi daxil etməsinə icazə verir",
+        "verilənləri redaktə etmək",
+        "məkan məlumatlarını təhlil etmək",
+        "məlumatı təbəqələrə və ya laylara bölmək"
+      ],
+      correct: 1
+    },
+    {
+      id: 200,
+      text: "GIS proqram təminatı beş əsas sinfə bölünür. Bu siniflərdən biri…",
+      options: [
+        "OGR çeviricisi",
+        "fiziki GIS",
+        "GIS-in üst təbəqəsi",
+        "orta ölçülü GIS",
+        "yer üzərində müşahidə məlumatlarının emalı və şərhi üçün xüsusi alətlər"
+      ],
+      correct: 4
+    },
+    {
+      id: 201,
+      text: "GIS proqram təminatı beş əsas sinfə bölünür. Bu siniflərdən biri...",
+      options: [
+        "orta ölçülü GIS",
+        "OGR çeviricisi",
+        "fiziki GIS",
+        "məkan modelləşdirmə vasitələri",
+        "ən yüksək səviyyəli GIS"
+      ],
+      correct: 3
+    },
+    {
+      id: 202,
+      text: "GIS proqram təminatı beş əsas sinfə bölünür. Bu siniflərdən biri...",
+      options: [
+        "fiziki GIS",
+        "ən yüksək səviyyəli GIS",
+        "OGR çeviricisi",
+        "istinad xəritələşdirmə sistemləri",
+        "orta ölçülü GIS"
+      ],
+      correct: 3
+    },
+    {
+      id: 203,
+      text: "GIS proqram təminatı beş əsas sinfə bölünür. Bu siniflərdən biri...",
+      options: [
+        "OGR çeviricisi",
+        "fiziki GIS",
+        "ən yüksək səviyyəli GIS",
+        "orta ölçülü GIS",
+        "GIS izləyiciləri"
+      ],
+      correct: 4
+    },
+    {
+      id: 204,
+      text: "GIS proqram təminatı beş əsas sinfə bölünür. Bu siniflərdən biri...",
+      options: [
+        "OGR çeviricisi",
+        "fiziki GIS",
+        "ən yüksək səviyyəli GIS",
+        "orta ölçülü GIS",
+        "GIS alətlər dəsti"
+      ],
+      correct: 4
+    },
+    {
+      id: 205,
+      text: "GIS proqram təminatında neçə əsas sinif var?",
+      options: [
+        "2",
+        "5",
+        "4",
+        "6",
+        "3"
+      ],
+      correct: 1
+    },
+    {
+      id: 206,
+      text: "Y koordinatı kartoqrafiyada istifadə edildikdə nəyi ifadə edir?",
+      options: [
+        "dərinlik",
+        "məsafə",
+        "uzunluq",
+        "hündürlük",
+        "enlem"
+      ],
+      correct: 4
+    },
+    {
+      id: 207,
+      text: "X koordinatı kartoqrafiyada istifadə edildikdə nəyi ifadə edir?",
+      options: [
+        "enlem",
+        "məsafə",
+        "dərinlik",
+        "uzunluq",
+        "hündürlük"
+      ],
+      correct: 3
+    },
+    {
+      id: 208,
+      text: "MULTIPOLYQON nə deməkdir?",
+      options: [
+        "bir ölçülü həndəsə",
+        "tək nöqtəni ehtiva edən sıfır ölçülü həndəsə",
+        "bir sıra xətlər",
+        "müsbət sahəyə malik həndəsə (iki ölçülü)",
+        "çoxbucaqlılar toplusu"
+      ],
+      correct: 4
+    },
+    {
+      id: 209,
+      text: "MULTILINESTRING nə deməkdir?",
+      options: [
+        "müsbət sahəyə malik həndəsə (iki ölçülü)",
+        "çoxbucaqlılar toplusu",
+        "tək nöqtəni ehtiva edən sıfır ölçülü həndəsə",
+        "bir sıra xətlər",
+        "bir ölçülü həndəsə"
+      ],
+      correct: 3
+    },
+    {
+      id: 210,
+      text: "MULTILINESTRING nə deməkdir?",
+      options: [
+        "çoxbucaqlılar dəsti",
+        "mənfi sahə ilə həndəsə (iki ölçülü)",
+        "bir ölçülü həndəsə",
+        "xətlər dəsti",
+        "bir çox nöqtəni ehtiva edən sıfır ölçülü həndəsə"
+      ],
+      correct: 3
+    },
+    {
+      id: 211,
+      text: "MULTIPOINT nə deməkdir?",
+      options: [
+        "tək nöqtəni ehtiva edən sıfır ölçülü həndəsə",
+        "müsbət sahə ilə həndəsə (iki ölçülü)",
+        "bir ölçülü həndəsə",
+        "nöqtələr dəsti",
+        "çoxbucaqlılar dəsti"
+      ],
+      correct: 3
+    },
+    {
+      id: 212,
+      text: "POLİQON nə deməkdir?",
+      options: [
+        "çoxbucaqlılar dəsti",
+        "bir ölçülü həndəsə",
+        "tək nöqtəni ehtiva edən sıfır ölçülü həndəsə",
+        "müsbət sahə olan (iki ölçülü) həndəsə",
+        "xətlər dəsti"
+      ],
+      correct: 3
+    },
+    {
+      id: 213,
+      text: "LINESTRING nə deməkdir?",
+      options: [
+        "müsbət sahə ilə həndəsə",
+        "çoxbucaqlılar dəsti",
+        "xətlər dəsti",
+        "bir ölçülü həndəsə",
+        "tək nöqtəni ehtiva edən sıfır ölçülü həndəsə"
+      ],
+      correct: 3
+    },
+    {
+      id: 214,
+      text: "POINT nə deməkdir?",
+      options: [
+        "bir ölçülü həndəsə",
+        "çoxbucaqlılar toplusu",
+        "xətlər dəsti",
+        "tək nöqtəni ehtiva edən sıfır ölçülü həndəsə",
+        "müsbət sahəsi olan həndəsə"
+      ],
+      correct: 3
+    },
+    {
+      id: 215,
+      text: "Ümumilikdə həndəsə nədən ibarətdir?",
+      options: [
+        "koordinat oxları",
+        "xətlər",
+        "çoxbucaqlılar",
+        "nöqtə",
+        "polilinlər"
+      ],
+      correct: 3
+    },
+    {
+      id: 216,
+      text: "Z koordinatı nə deməkdir?",
+      options: [
+        "eni",
+        "nöqtə",
+        "çoxbucaqlı",
+        "hündürlük",
+        "uzunluq"
+      ],
+      correct: 3
+    },
+    {
+      id: 217,
+      text: "Rastr məkan məlumat modeli nəyi təsvir edir?",
+      options: [
+        "obyektlərin deyil, bəzi xüsusiyyətlərin məkan paylanması (tədqiqatçı tərəfindən seçilmiş)",
+        "məkan obyektlərinin məlumatlarını və isteğe bağlı olaraq onlar arasındakı topoloji əlaqələri əlaqələndirmək",
+        "iki variantdan biri və rastr qeydiyyat tipini müəyyən edir",
+        "İstənilən ölçülü raster read_stars(): funksiyaları",
+        "iki paket istifadə olunur: ulduzlar və terra"
+      ],
+      correct: 0
+    },
+    {
+      id: 218,
+      text: "Vektor məkan məlumat modeli təsviri nəyi ehtiva edir?",
+      options: [
+        "iki variantdan biri və rastr qeydiyyat tipini müəyyən edir",
+        "iki paket istifadə olunur: ulduzlar və terra",
+        "İstənilən ölçülü raster read_stars(): funksiyaları",
+        "məkan obyektlərinin məlumatlarını və isteye bağlı olaraq onlar arasındakı topoloji əlaqələri əlaqələndirmək",
+        "bəzi xarakteristikanın məkan paylanması (tədqiqatçı tərəfindən seçilir)"
+      ],
+      correct: 3
+    },
+    {
+      id: 219,
+      text: "Məkan məlumatları üçün ümumi peşəkar jarqon terminləri hansılardır?",
+      options: [
+        "obyekt",
+        "model",
+        "vektor",
+        "coğrafi məlumat",
+        "matris"
+      ],
+      correct: 3
+    },
+    {
+      id: 220,
+      text: "\"Məkan obyekti\" termini nə deməkdir?",
+      options: [
+        "fəza obyektləri və onların çoxluqları haqqında məlumatlar",
+        "GPS vasitəsilə əldə edilən məlumatlar",
+        "real və ya virtual aləmdə maddi və ya mücərrəd obyektin identifikatorunu, koordinatlarını və atribut məlumatlarını göstərən rəqəmsal modeli",
+        "dəyər matrisi",
+        "rastr modelinin müntəzəm hüceyrə xarakteri"
+      ],
+      correct: 2
+    },
+    {
+      id: 221,
+      text: "Rastr verilənlərinin sıxılması (qablaşdırılması) üsulları mövcuddur. Bunlardan ən sadəsi və ən populyarı...",
+      options: [
+        "Burrows-Weller alqoritmi",
+        "arifmetik kodlaşdırma",
+        "uzunluqlu kodlaşdırma",
+        "ağac kəsmək",
+        "Huffman ağacı"
+      ],
+      correct: 2
+    },
+    {
+      id: 222,
+      text: "Məntiqi piksel dəyərlərinin cəmi nədir?",
+      options: [
+        "rəqəmsal şəkil",
+        "relyef",
+        "analoq şəkil",
+        "çoxbucaqlı",
+        "sahə"
+      ],
+      correct: 0
+    },
+    {
+      id: 223,
+      text: "Kompüter qrafikasında bölünməz düzbucaqlı xana necə adlanır?",
+      options: [
+        "nöqtə",
+        "çoxbucaqlı",
+        "ərazi",
+        "piksel",
+        "şəbəkə"
+      ],
+      correct: 3
+    },
+    {
+      id: 224,
+      text: "Kompüter qrafikasında rastr nədir?",
+      options: [
+        "çoxluqda toplanmış nöqtələr",
+        "xəritədə səpələnmiş nöqtələr",
+        "mobil model",
+        "düzbucaqlı şəbəkə - təsviri vahid homojen, daha da bölünməz hissələrə bölmək",
+        "koordinat nöqtəsi"
+      ],
+      correct: 3
+    },
+    {
+      id: 225,
+      text: "Atributiv məlumatların idarə edilməsi adətən...",
+      options: [
+        "təbiətin fiziki qanunları",
+        "siqnallar",
+        "real təbiət və cəmiyyətin obyekt və hadisələri",
+        "rəqəmsal kodlar",
+        "GIS proqram təminatına inteqrasiya olunmuş verilənlər bazasının idarəetmə sistemləri (DBMS)."
+      ],
+      correct: 4
+    },
+    {
+      id: 226,
+      text: "Materiya 3 ölçülü (həcmli) cisimdir...?",
+      options: [
+        "qapalı xətlər və ya seqmentlər ardıcıllığı ilə məhdudlaşan 2 ölçülü obyekt",
+        "Z oxu tətbiqi də daxil olmaqla koordinatların üçlüyü ilə təsvir olunur və səthlərlə məhdudlaşır",
+        "2 ölçülü obyekt, Yer səthinin müntəzəm şəbəkə xətləri ilə bölünməsi elementi",
+        "təsvirin diskretləşdirilməsi nəticəsində əldə edilən 2 ölçülü obyekt, rəqəmsal təsvirin elementi, onun komponentlərindən ən kiçiki",
+        "ən azı iki nöqtədən ibarət ardıcıllıqla əmələ gələn 1 ölçülü obyekt"
+      ],
+      correct: 1
+    },
+    {
+      id: 227,
+      text: "Aşağıdakılardan hansı \"səth\" kimi təyin olunur?",
+      options: [
+        "2 ölçülü obyekt, rəqəmsal təsvirin elementi, onun tərkib hissələrinin ən kiçiki, təsvirin diskretləşdirilməsi ilə əldə edilir.",
+        "ən azı iki nöqtədən ibarət ardıcıllıqla əmələ gələn 1 ölçülü obyekt.",
+        "qapalı xətlər və ya seqmentlər ardıcıllığı ilə məhdudlaşan 2 ölçülü obyekt.",
+        "2 ölçülü obyekt, yer səthinin nizamlı şəbəkənin xətləri ilə bölünməsi elementi.",
+        "təkcə müstəvi koordinatları ilə deyil, həm də onu təşkil edən obyektlərin atributlarından biri olan z tətbiqi ilə müəyyən edilən 2 ölçülü obyekt."
+      ],
+      correct: 4
+    },
+    {
+      id: 228,
+      text: "Aşağıdakılardan hansı \"yuva\" vəya \"hücrə\" kimi təyin olunur?",
+      options: [
+        "2 ölçülü obyekt, rəqəmsal təsvirin elementi, onun komponentlərinin ən kiçiyi, təsvirin diskretləşdirilməsi ilə əldə edilir.",
+        "müstəvi koordinatları ilə xarakterizə olunan 0 ölçülü obyekt",
+        "ən azı iki nöqtədən ibarət ardıcıllıqla əmələ gələn 1 ölçülü obyekt",
+        "2 ölçülü obyekt, yer səthinin müntəzəm şəbəkə xətlərinə bölünmüş elementi.",
+        "qapalı xətlər və ya seqmentlər ardıcıllığı ilə məhdudlaşan 2 ölçülü obyekt"
+      ],
+      correct: 3
+    },
+    {
+      id: 229,
+      text: "Aşağıdakılardan hansı \"piksel\" kimi təyin olunur?",
+      options: [
+        "qapalı xətlər və ya seqmentlər ardıcıllığı ilə məhdudlaşan 2 ölçülü obyekt",
+        "səthlərlə məhdudlaşan element",
+        "müstəvi koordinatları ilə xarakterizə olunan 0 ölçülü obyekt",
+        "2 ölçülü obyekt, rəqəmsal təsvirin elementi, onun komponentlərinin ən kiçiki, şəkil seçmə yolu ilə əldə edilir",
+        "ən azı iki nöqtədən ibarət ardıcıllıqla əmələ gələn 1 ölçülü obyekt"
+      ],
+      correct: 3
+    },
+    {
+      id: 230,
+      text: "Aşağıdakılardan hansı \"sahə\" kimi təyin olunur?",
+      options: [
+        "ən azı iki nöqtədən ibarət ardıcıllıqla əmələ gələn 1 ölçülü obyekt",
+        "səthlərlə məhdudlaşan element",
+        "rəqəmsal təsvir elementi, onun komponentlərinin ən kiçiki",
+        "qapalı xətlər və ya seqmentlər ardıcıllığı ilə məhdudlaşan 2 ölçülü obyekt",
+        "müstəvi koordinatları ilə xarakterizə olunan 0 ölçülü obyekt"
+      ],
+      correct: 3
+    },
+    {
+      id: 231,
+      text: "Aşağıdakı nümunələrdən hansı \"xətt\" anlayışını xarakterizə edir?",
+      options: [
+        "rəqəmsal təsvir elementi, onun komponentlərinin ən kiçiki",
+        "müstəvi koordinatları ilə xarakterizə olunan 0 ölçülü obyekt",
+        "rəqəmsal görüntü elementi",
+        "ən azı iki nöqtədən ibarət ardıcıllıqla əmələ gələn 1 ölçülü obyekt",
+        "səthlərlə məhdudlaşan element"
+      ],
+      correct: 3
+    },
+    {
+      id: 232,
+      text: "Aşağıdakı nümunələrdən hansı \"nəqtə\" anlayışını xarakterizə edir?",
+      options: [
+        "səthlərlə məhdudlaşan element",
+        "rəqəmsal təsvir elementi, onun komponentlərinin ən kiçiyi",
+        "ən azı iki nöqtədən ibarət ardıcıllıqla əmələ gələn 1 ölçülü obyekt",
+        "rəqəmsal görüntü elementi",
+        "müstəvi koordinatları ilə xarakterizə olunan 0 ölçülü obyekt"
+      ],
+      correct: 4
+    },
+    {
+      id: 233,
+      text: "Aşağıdakılardan hansı \"region\" obyektini xarakterizə edir?",
+      options: [
+        "etiket",
+        "0 ölçülü obyekt",
+        "1 ölçülü obyekt",
+        "2 ölçülü obyekt",
+        "piksel"
+      ],
+      correct: 3
+    },
+    {
+      id: 234,
+      text: "Aşağıdakılardan hansı \"xətt\" obyektini xarakterizə edir?",
+      options: [
+        "piksel",
+        "0 ölçülü obyekt",
+        "2 ölçülü obyekt",
+        "1 ölçülü obyekt",
+        "etiket"
+      ],
+      correct: 3
+    },
+    {
+      id: 235,
+      text: "Aşağıdakılardan hansı \"nöqtə\" obyektini xarakterizə edir?",
+      options: [
+        "piksel",
+        "1 ölçülü obyekt",
+        "etiket",
+        "0 ölçülü obyekt",
+        "2 ölçülü obyekt"
+      ],
+      correct: 3
+    },
+    {
+      id: 236,
+      text: "CİS-də informasiya modelləşdirməsinin obyekti...",
+      options: [
+        "plugindir",
+        "cədvəldir",
+        "verilənlər bazasıdır",
+        "məkan obyektidir",
+        "proqramdır"
+      ],
+      correct: 3
+    },
+    {
+      id: 237,
+      text: "Rəqəmsal məlumatlar hansı formatda təqdim olunur, saxlanılır və ötürülür?",
+      options: [
+        "rəqəm",
+        "mətn",
+        "rəqəmsal siqnallar",
+        "cədvəl",
+        "səs"
+      ],
+      correct: 2
+    },
+    {
+      id: 238,
+      text: "Verilənlərin rəqəmsal təsviri, saxlanması və ötürülməsi hansı formatda həyata keçirilir?",
+      options: [
+        "simvollar",
+        "rəqəmsal kodlar",
+        "rəqəmsal",
+        "mətn",
+        "cədvəllər"
+      ],
+      correct: 1
+    },
+    {
+      id: 239,
+      text: "Kompüterin yaranması ilə bütün məlumatlar iki növə bölündü:",
+      options: [
+        "əməliyyat və əməliyyat məlumatları",
+        "dəqiq və təxmini",
+        "ibtidai və ikinci dərəcəli",
+        "rəqəmsal və analoq məlumatlar",
+        "tarixi və faktiki"
+      ],
+      correct: 3
+    },
+    {
+      id: 240,
+      text: "CİS-in məlumat bazası necə təmsil olunur?",
+      options: [
+        "reallığın rəqəmsal təsviri",
+        "verilənlər bazası kimi",
+        "məqsəd və praktiki oriyentasiya ilə",
+        "bərabər sahəli proyeksiya kimi",
+        "şkala proyeksiyası kimi"
+      ],
+      correct: 0
+    },
+    {
+      id: 241,
+      text: "Çoxbucaqlı nədir?",
+      options: [
+        "xalların ardıcıl siyahısı",
+        "Dekart koordinat sistemində vahid koordinat",
+        "standartlaşdırılmış iki ölçülü və ya üç ölçülü forma",
+        "həcmli bir bölgəni tamamilə əhatə etmək üçün kənarlarında birləşən fəzada üzlər dəsti",
+        "iki ölçülü bölgənin sərhədini təmsil edən son nöqtələrində bağlanan qırıq xətt"
+      ],
+      correct: 4
+    },
+    {
+      id: 242,
+      text: "Aşağıdakılardan hansı həndəsi primitiv deyil?",
+      options: [
+        "silindr",
+        "kub",
+        "nöqtə",
+        "konus",
+        "kürə"
+      ],
+      correct: 1
+    },
+    {
+      id: 243,
+      text: "Lay modeli ilə yanaşı obyekt yönümlü modeldən də istifadə olunur. Bu modeldə nə istifadə olunur?",
+      options: [
+        "qövslər",
+        "iyerarxik şəbəkə",
+        "vektor",
+        "xətlər",
+        "xal"
+      ],
+      correct: 1
+    },
+    {
+      id: 244,
+      text: "Vektor-topoloji olmayan məlumatların təşkili modeli nə deməkdir?",
+      options: [
+        "bütün həndəsi tipli obyektlər bir tematik təbəqənin bir vərəqində yerləşdirilə bilməz",
+        "bu, daha çevik modeldir, lakin çox vaxt yalnız bir həndəsi tipli obyektlər bir təbəqədə yerləşdirilir.",
+        "sahənin müəyyən nöqtəsində müəyyən dəyərə malik atributlar kimi özbaşına paylanmış nöqtə obyektləri",
+        "kosmosda kifayət qədər sıxlığa malik vahid paylanmış nöqtələr",
+        "yalnız nöqtə obyektləri və ya yalnız xətt obyektləri bir əhatə dairəsinə yerləşdirilə bilər"
+      ],
+      correct: 1
+    }
+  ];
+        
+       // script.js
+
+let examState = {
+    started: false,
+    finished: false,
+    currentQuestion: 0,
+    selectedQuestions: [],
+    userAnswers: {},
+    timeLeft: 1800,
+    timerInterval: null,
+    showQuestionList: false
+};
+
+// Ekranları dəyiş
+function showScreen(screenId) {
+    document.querySelectorAll('.screen').forEach(screen => {
+        screen.classList.remove('active');
+    });
+    document.getElementById(screenId).classList.add('active');
+}
+
+// Təsadüfi sualları seç
+function selectRandomQuestions(start, end) {
+    const filtered = allQuestions.filter(q => q.id >= start && q.id <= end);
+    const shuffled = [...filtered].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, 30);
+}
+
+// Variantların yerini dəyiş
+function shuffleOptions(question) {
+    const indices = [0, 1, 2, 3, 4];
+    const shuffled = indices.sort(() => Math.random() - 0.5);
+    return {
+        ...question,
+        shuffledOptions: shuffled.map(i => question.options[i]),
+        correctIndex: shuffled.indexOf(question.correct)
+    };
+}
+
+// İmtahanı başlat
+// İmtahanı başlat
+function startExam() {
+    const start = parseInt(document.getElementById('rangeStart').value) || 1;
+    const end = parseInt(document.getElementById('rangeEnd').value) || 244;
+    const questionCount = parseInt(document.getElementById('questionCount').value) || 30; // ƏLAVƏ
+    
+    if (start > end) {
+        alert('Başlanğıc nömrəsi son nömrədən böyük ola bilməz!');
+        return;
+    }
+    
+    const questions = selectRandomQuestions(start, end, questionCount); // DƏYİŞDİRİLDİ
+    if (questions.length < questionCount) { // DƏYİŞDİRİLDİ
+        alert('Seçilmiş aralıqda kifayət qədər sual yoxdur!');
+        return;
+    }
+    
+    examState.selectedQuestions = questions.map(q => shuffleOptions(q));
+    examState.started = true;
+    examState.finished = false;
+    examState.currentQuestion = 0;
+    examState.userAnswers = {};
+    examState.timeLeft = 1800;
+    
+    showScreen('examScreen');
+    startTimer();
+    renderQuestion();
+    renderQuestionGrid();
+}
+// Təsadüfi sualları seç - DƏYİŞDİRİLDİ
+function selectRandomQuestions(start, end, count) { // count parametri əlavə
+    const filtered = allQuestions.filter(q => q.id >= start && q.id <= end);
+    const shuffled = [...filtered].sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, count); // 30 əvəzinə count
+}
+
+// Taymeri başlat
+function startTimer() {
+    if (examState.timerInterval) {
+        clearInterval(examState.timerInterval);
+    }
+    
+    examState.timerInterval = setInterval(() => {
+        examState.timeLeft--;
+        updateTimerDisplay();
+        
+        if (examState.timeLeft <= 0) {
+            clearInterval(examState.timerInterval);
+            finishExam();
+        }
+    }, 1000);
+}
+
+// Taymer görünüşünü yenilə
+function updateTimerDisplay() {
+    const mins = Math.floor(examState.timeLeft / 60);
+    const secs = examState.timeLeft % 60;
+    const timeStr = `${mins}:${secs.toString().padStart(2, '0')}`;
+    
+    const timerEl = document.getElementById('timer');
+    document.getElementById('timeDisplay').textContent = timeStr;
+    
+    if (examState.timeLeft < 300) {
+        timerEl.classList.add('warning');
+    } else {
+        timerEl.classList.remove('warning');
+    }
+}
+
+// Suali render et
+function renderQuestion() {
+    const q = examState.selectedQuestions[examState.currentQuestion];
+    
+    document.getElementById('questionText').textContent = q.text;
+    document.getElementById('currentQuestionNum').textContent = examState.currentQuestion + 1;
+    document.getElementById('totalQuestions').textContent = examState.selectedQuestions.length;
+    document.getElementById('totalQuestionsBottom').textContent = examState.selectedQuestions.length;
+    
+    const optionsContainer = document.getElementById('optionsContainer');
+    optionsContainer.innerHTML = '';
+    
+    q.shuffledOptions.forEach((option, index) => {
+        const optionBtn = document.createElement('button');
+        optionBtn.className = 'option';
+        if (examState.userAnswers[examState.currentQuestion] === index) {
+            optionBtn.classList.add('selected');
+        }
+        
+        optionBtn.innerHTML = `
+            <span class="option-letter">${String.fromCharCode(65 + index)})</span>
+            <span class="option-text">${option}</span>
+        `;
+        
+        optionBtn.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(optionBtn);
+    });
+    
+    // Naviqasiya düymələrini yenilə
+    document.getElementById('prevBtn').disabled = examState.currentQuestion === 0;
+    
+    if (examState.currentQuestion === examState.selectedQuestions.length - 1) {
+        document.getElementById('nextBtn').classList.add('hidden');
+        document.getElementById('finishBtn').classList.remove('hidden');
+    } else {
+        document.getElementById('nextBtn').classList.remove('hidden');
+        document.getElementById('finishBtn').classList.add('hidden');
+    }
+    
+    updateProgress();
+}
+
+// Cavabı seç
+function selectAnswer(index) {
+    examState.userAnswers[examState.currentQuestion] = index;
+    renderQuestion();
+    renderQuestionGrid();
+}
+
+// Əvvəlki sual
+function previousQuestion() {
+    if (examState.currentQuestion > 0) {
+        examState.currentQuestion--;
+        renderQuestion();
+    }
+}
+
+// Növbəti sual
+function nextQuestion() {
+    if (examState.currentQuestion < examState.selectedQuestions.length - 1) {
+        examState.currentQuestion++;
+        renderQuestion();
+    }
+}
+
+// Sual siyahısını göstər/gizlət
+function toggleQuestionList() {
+    const listEl = document.getElementById('questionList');
+    examState.showQuestionList = !examState.showQuestionList;
+    
+    if (examState.showQuestionList) {
+        listEl.classList.remove('hidden');
+    } else {
+        listEl.classList.add('hidden');
+    }
+}
+
+// Sual grid-ini render et
+function renderQuestionGrid() {
+    const grid = document.getElementById('questionGrid');
+    grid.innerHTML = '';
+    
+    examState.selectedQuestions.forEach((q, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'question-btn';
+        btn.textContent = index + 1;
+        
+        if (index === examState.currentQuestion) {
+            btn.classList.add('active');
+        }
+        if (examState.userAnswers[index] !== undefined) {
+            btn.classList.add('answered');
+        }
+        
+        btn.onclick = () => {
+            examState.currentQuestion = index;
+            examState.showQuestionList = false;
+            document.getElementById('questionList').classList.add('hidden');
+            renderQuestion();
+        };
+        
+        grid.appendChild(btn);
+    });
+}
+
+// Progress-i yenilə
+function updateProgress() {
+    const answeredCount = Object.keys(examState.userAnswers).length;
+    const total = examState.selectedQuestions.length;
+    const percentage = Math.round((answeredCount / total) * 100);
+    
+    document.getElementById('answeredCount').textContent = answeredCount;
+    document.getElementById('progressPercent').textContent = percentage + '%';
+    document.getElementById('progressFill').style.width = percentage + '%';
+}
+
+// İmtahanı bitir
+function finishExam() {
+    if (examState.timerInterval) {
+        clearInterval(examState.timerInterval);
+    }
+    
+    examState.finished = true;
+    showScreen('resultScreen');
+    displayResults();
+}
+
+// Nəticələri göstər
+function displayResults() {
+    let correct = 0;
+    const wrongAnswers = [];
+    
+    examState.selectedQuestions.forEach((q, index) => {
+        if (examState.userAnswers[index] === q.correctIndex) {
+            correct++;
+        } else {
+            wrongAnswers.push({
+                question: q,
+                questionNum: index + 1,
+                userAnswer: examState.userAnswers[index]
+            });
+        }
+    });
+    
+    const total = examState.selectedQuestions.length;
+    const percentage = Math.round((correct / total) * 100);
+    
+    document.getElementById('resultPercentage').textContent = percentage + '%';
+    document.getElementById('resultText').textContent = `${correct} / ${total} düzgün cavab`;
+    
+    // Səhv cavabları göstər
+    const container = document.getElementById('wrongAnswersContainer');
+    container.innerHTML = '';
+    
+    if (wrongAnswers.length > 0) {
+        const wrongSection = document.createElement('div');
+        wrongSection.className = 'wrong-answers';
+        wrongSection.innerHTML = '<h2>Səhv Cavablar:</h2>';
+        
+        wrongAnswers.forEach(item => {
+            const wrongItem = document.createElement('div');
+            wrongItem.className = 'wrong-answer-item';
+            
+            const userAnswerText = item.userAnswer !== undefined 
+                ? item.question.shuffledOptions[item.userAnswer]
+                : 'Cavab verilməyib';
+            
+            wrongItem.innerHTML = `
+                <div class="wrong-question">Sual ${item.questionNum}: ${item.question.text}</div>
+                <div class="answer-row user-answer">
+                    <span class="answer-icon">✗</span>
+                    <span class="answer-label">Sizin cavabınız:</span>
+                    <span class="answer-text">${userAnswerText}</span>
+                </div>
+                <div class="answer-row correct-answer">
+                    <span class="answer-icon">✓</span>
+                    <span class="answer-label">Doğru cavab:</span>
+                    <span class="answer-text">${item.question.shuffledOptions[item.question.correctIndex]}</span>
+                </div>
+            `;
+            
+            wrongSection.appendChild(wrongItem);
+        });
+        
+        container.appendChild(wrongSection);
+    }
+}
+function renderQuestion() {
+    const q = examState.selectedQuestions[examState.currentQuestion];
+    
+    document.getElementById('questionText').textContent = q.text;
+    document.getElementById('currentQuestionNum').textContent = examState.currentQuestion + 1;
+    document.getElementById('totalQuestions').textContent = examState.selectedQuestions.length;
+    document.getElementById('totalQuestionsBottom').textContent = examState.selectedQuestions.length;
+    
+    const optionsContainer = document.getElementById('optionsContainer');
+    optionsContainer.innerHTML = '';
+    
+    q.shuffledOptions.forEach((option, index) => {
+        const optionBtn = document.createElement('button');
+        optionBtn.className = 'option';
+        if (examState.userAnswers[examState.currentQuestion] === index) {
+            optionBtn.classList.add('selected');
+        }
+        
+        optionBtn.innerHTML = `
+            <span class="option-letter">${String.fromCharCode(65 + index)})</span>
+            <span class="option-text">${option}</span>
+        `;
+        
+        optionBtn.onclick = () => selectAnswer(index);
+        optionsContainer.appendChild(optionBtn);
+    });
+    
+    // DOĞRU CAVABIN GÖSTƏRİLMƏSİ ÜÇÜN ƏLAVƏ
+    const showAnswerDiv = document.createElement('div');
+    showAnswerDiv.innerHTML = `
+        <button class="show-answer-btn" onclick="toggleCorrectAnswer()">
+            💡 Doğru cavabı göstər
+        </button>
+        <div id="correctAnswerDisplay" class="correct-answer-display hidden"></div>
+    `;
+    optionsContainer.appendChild(showAnswerDiv);
+    
+    // NAVİQASİYA DÜYMƏLƏRİNİ YENİLƏ - BU HİSSƏ ÇOX VACİBDİR!
+    document.getElementById('prevBtn').disabled = examState.currentQuestion === 0;
+    
+    if (examState.currentQuestion === examState.selectedQuestions.length - 1) {
+        document.getElementById('nextBtn').classList.add('hidden');
+        document.getElementById('finishBtn').classList.remove('hidden');
+    } else {
+        document.getElementById('nextBtn').classList.remove('hidden');
+        document.getElementById('finishBtn').classList.add('hidden');
+    }
+    
+    updateProgress();
+}
+// İmtahanı sıfırla
+function resetExam() {
+    examState = {
+        started: false,
+        finished: false,
+        currentQuestion: 0,
+        selectedQuestions: [],
+        userAnswers: {},
+        timeLeft: 1800,
+        timerInterval: null,
+        showQuestionList: false
+    };
+    
+    if (examState.timerInterval) {
+        clearInterval(examState.timerInterval);
+    }
+    
+    showScreen('startScreen');
+}
+// YENİ FUNKSIYA ƏLAVƏ EDİN
+function toggleCorrectAnswer() {
+    const q = examState.selectedQuestions[examState.currentQuestion];
+    const displayDiv = document.getElementById('correctAnswerDisplay');
+    
+    if (displayDiv.classList.contains('hidden')) {
+        displayDiv.textContent = `✓ Doğru cavab: ${String.fromCharCode(65 + q.correctIndex)}) ${q.shuffledOptions[q.correctIndex]}`;
+        displayDiv.classList.remove('hidden');
+    } else {
+        displayDiv.classList.add('hidden');
+    }
+}
+
+
+// Səhifə yükləndikdə
+document.addEventListener('DOMContentLoaded', function() {
+    showScreen('startScreen');
+});
+    </script>
+</body>
+</html>
